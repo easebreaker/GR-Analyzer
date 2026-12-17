@@ -1,5 +1,7 @@
 # GR Analyzer V0.1
 
+内网验证请从 [GR 模型与 910C Profiling 验证任务书](INTRANET_VALIDATION.md) 开始，按步骤复现 Demo、接入实测数据并核对留出结果。
+
 本地 CPU 演示，从 ONNX 与逐实例 Profiling 建立性能知识库，再对新图、未测长度和并行候选做时延分析。仓库仅含合成数据。结果见 [实验报告](EXPERIMENT.md)，原始要求见 [实施任务书](GR_Analyzer_Codex_Implementation_Plan.md)。
 
 ## 运行
