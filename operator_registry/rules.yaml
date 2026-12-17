@@ -1,0 +1,64 @@
+version: "1"
+# Project modeling decisions. Family keys are literal CANN directories or HCCL terminology.
+extractors:
+  Matrix: matrix
+  Elementwise: elementwise
+  Movement: data_movement
+  Indexing: indexing
+  Communication: communication
+  Reduction: null
+  Composite: null
+reviewed:
+  cann_op:
+    matmul: {Matrix: [MatMulV3, BatchMatMulV2]}
+    math: {Elementwise: [Add, Sub, Mul], Movement: [Cast], Reduction: [ReduceSum]}
+    activation: {Elementwise: [Swish, Relu, Sigmoid]}
+    conversion: {Movement: [ConcatD, Transpose]}
+    index: {Indexing: [GatherV2]}
+    attention: {Composite: [FlashAttentionScore]}
+  collective:
+    集合通信: {Communication: [AllReduce, AllGather]}
+  aclnn:
+    activation: {Elementwise: [aclnnSwish]}
+    index: {Indexing: [aclnnGatherV3]}
+    attention: {Composite: [aclnnFlashAttentionScoreV4]}
+# Local feature semantics only. No ONNX -> implementation identity.
+local:
+  onnx:
+    Matrix: [MatMul]
+    Elementwise: [Add, Sub, Mul, Sigmoid, Relu]
+    Movement: [Cast, Reshape, View, Transpose, Copy, Concat]
+    Indexing: [Gather]
+    Reduction: [ReduceSum]
+  fixture:
+    Matrix: [MatMul]
+    Movement: [Reshape, View, Copy]
+    Indexing: [Gather]
+# Only used in M3 for the synthetic execution contract.
+synthetic_pairs: {MatMul: MatMulV3, Add: Add, Mul: Mul, Sigmoid: Sigmoid}
+# For private measurements only. Each entry needs device_id, software_version,
+# name, category and evidence. Never map an API or an Op Type to a kernel by spelling.
+kernel_bindings: []
+aliases:
+  cann_op:
+    MatMulV3: [mat_mul_v3]
+    BatchMatMulV2: [batch_mat_mul_v2]
+    GatherV2: [gather_v2]
+    ConcatD: [concat_d]
+    ReduceSum: [reduce_sum]
+    FlashAttentionScore: [flash_attention_score]
+family_candidates:
+  matmul: Matrix
+  activation: Elementwise
+  index: Indexing
+  conversion: Movement
+  attention: Composite
+  集合通信: Communication
+name_candidates:
+  Matrix: [matmul, gemm]
+  Elementwise: [swish, sigmoid]
+  Movement: [transpose, concat]
+  Indexing: [gather, scatter]
+  Communication: [allreduce, allgather]
+  Reduction: [reducesum, reducemean]
+  Composite: [flashattention]

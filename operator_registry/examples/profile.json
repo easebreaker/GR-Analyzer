@@ -1,0 +1,5 @@
+{
+  "synthetic": true,
+  "context": {"synthetic":true,"device_id":"cpu_sim","execution_mode":"serial","software_version":"1","parallel_degree":1,"strategy":"serial"},
+  "events": ["MatMulV3","BatchMatMulV2","Mul","Swish","ConcatD","Transpose","GatherV2","AllReduce","ReduceSum","FlashAttentionScore","UnknownOp"]
+}

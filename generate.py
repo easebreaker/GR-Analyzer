@@ -198,3 +198,20 @@ if __name__ == "__main__":
     model.graph.node[2].op_type = "Tanh"
     onnx.checker.check_model(model)
     onnx.save(model, str(FIX / "held_out.onnx"))
+
+    # Only the toy model has this known specialization contract.
+    from copy import deepcopy
+    from common.io import read
+
+    source = onnx.load(str(FIX / "graph.onnx"))
+    folder = FIX / "static"
+    folder.mkdir(exist_ok=True)
+    for length in sorted(
+        set(read(FIX.parents[1] / "configs/demo.yaml")["lengths"] + [320])
+    ):
+        fixed = deepcopy(source)
+        for v in [*fixed.graph.input, *fixed.graph.output]:
+            v.type.tensor_type.shape.dim[0].dim_value = length
+        fixed = onnx.shape_inference.infer_shapes(fixed, strict_mode=True)
+        onnx.checker.check_model(fixed)
+        onnx.save(fixed, str(folder / f"graph_{length}.onnx"))

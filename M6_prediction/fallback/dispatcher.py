@@ -1,4 +1,5 @@
 import math
+from operator_registry import registry
 from M5_training.dataset import environment
 from M5_training.empirical import predict
 from .category_fallback import shared
@@ -6,6 +7,10 @@ from .op_upperlimit import upperlimit
 
 
 def dispatch(row, f, c, store):
+    reg = registry()
+    if store.get("registry_version", reg.version) != reg.version:
+        raise ValueError("operator registry mismatch")
+    row = reg.feature_row(row)
     models = [
         m
         for m in store.get("models", [])
@@ -18,7 +23,13 @@ def dispatch(row, f, c, store):
     ]
     for sig in (row["signature"], None):
         for m in models:
-            if m["signature"] == sig and m["category"] == row["category"]:
+            if sig is not None and m.get("name_kind") != row.get("name_kind"):
+                continue
+            if (
+                m["signature"] == sig
+                and m["category"] == row["category"]
+                and row["category"] != "Unknown"
+            ):
                 if sig is None:
                     return m, shared(m, f, store, c), "L2", "category"
                 return m, predict(m, f), "L1", "exact"

@@ -1,3 +1,4 @@
+from pathlib import Path
 from common.schemas import VERSION
 from M7_boundary.boundary_search import legal_lengths
 from .graph_transform import transform
@@ -25,7 +26,6 @@ def plan(graph, hardware_candidates, lengths, slo, predictor, boundary_search):
         uncertain = set()
         source = dict(graph, device_id=device)
         if hw.get("out"):
-            from pathlib import Path
 
             source["out"] = Path(hw["out"]) / f"hardware_{i}"
         for p in (1, 2, 4, 8):
@@ -38,22 +38,52 @@ def plan(graph, hardware_candidates, lengths, slo, predictor, boundary_search):
                 eligible = [x for x in remaining if strategy != "cp" or x % p == 0]
                 if not eligible:
                     continue
-                candidate = transform(source, "all", strategy, p)
-                cid = candidate["candidate_id"]
-                candidates[cid] = candidate
-                if candidate["structural_status"] != "valid":
-                    errors.append(
-                        dict(
-                            candidate_id=cid,
-                            reason=candidate.get("reason", "unsupported_template"),
+                # A static export can have different weights or topology for each L.
+                # Keep per-length paths while M7 scans a single grid per strategy.
+                fixed = source.get("paths_by_length")
+                variants = {}
+                for L in eligible if fixed else [None]:
+                    local = source
+                    if fixed:
+                        local = dict(
+                            source,
+                            graph_path=fixed[L],
+                            input_spec=dict(source["input_spec"], L=L),
                         )
-                    )
+                        if source.get("out"):
+                            local["out"] = Path(source["out"]) / f"L{L}"
+                    candidate = transform(local, "all", strategy, p)
+                    cid = candidate["candidate_id"]
+                    if candidate["structural_status"] != "valid":
+                        errors.append(
+                            dict(
+                                candidate_id=cid,
+                                length=L,
+                                reason=candidate.get("reason", "unsupported_template"),
+                            )
+                        )
+                    variants[L] = candidate
+                candidates[cid] = (
+                    candidate
+                    if not fixed
+                    else dict(candidate_id=cid, by_length=variants)
+                )
+                if not any(
+                    v["structural_status"] == "valid" for v in variants.values()
+                ):
                     continue
 
                 def predict(length):
-                    comm = candidate["communication"]
+                    selected = variants[length if fixed else None]
+                    if selected["structural_status"] != "valid":
+                        return dict(
+                            structural_status=selected["structural_status"],
+                            e2e_us=None,
+                            safe_e2e_us=None,
+                        )
+                    comm = selected["communication"]
                     current = dict(
-                        candidate,
+                        selected,
                         local_L=length // p if strategy == "cp" else length,
                         communication=dict(
                             comm, bytes=length * comm["bytes_per_token"]

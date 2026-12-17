@@ -1,5 +1,6 @@
 import csv
 from common.io import read
+from operator_registry import lookup
 from .normalizer import normalize, duration
 
 
@@ -56,6 +57,23 @@ def parse_profile(path, context, format_config):
         if e.get("timing_inconsistent"):
             warnings.append(f"{eid}: inconsistent timing")
         e["event_id"] = eid
+        e["name_kind"] = (
+            e.get("name_kind")
+            or format_config.get("name_kind")
+            or ("profile" if p["context"].get("synthetic") else "kernel")
+        )
+        match = lookup(e["kernel_type"], e["name_kind"], p["context"])
+        e["operator"] = {
+            k: match[k]
+            for k in (
+                "name_kind",
+                "standard_name",
+                "match",
+                "category",
+                "classification_status",
+                "candidate_categories",
+            )
+        }
         events.append(e)
     return dict(
         p,

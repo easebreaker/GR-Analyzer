@@ -4,11 +4,11 @@ import math
 def assess(pred, slo, allow_estimates=False):
     # One rounding step at the SLO (e.g. 1.1 * 50).
     slo = math.nextafter(slo, math.inf)
+    if pred.get("structural_status") != "valid":
+        return "invalid"
     nominal, safe = pred["e2e_us"], pred["safe_e2e_us"]
     if not (math.isfinite(safe) and 0 <= nominal <= safe):
         raise ValueError("invalid latencies")
-    if pred.get("structural_status") != "valid":
-        return "invalid"
     if pred.get("memory_feasible") is False:
         return "memory_exceeded"
     verified = (

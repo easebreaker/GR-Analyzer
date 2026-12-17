@@ -1,6 +1,6 @@
 # GR Analyzer 内网验证任务书 · 真实 GR 模型与昇腾 910C
 
-适用代码基线 [34bb9ad](https://github.com/easebreaker/GR-Analyzer/commit/34bb9ad33fc192197bb8da3825b3bd8c1484f31b)（V0.1）。执行人是有内网数据和设备使用权限的 Agent。先记录实际检出的提交，若接口变化，以检出版本的代码为准并列出差异。
+请检出包含本任务书的 main 分支版本，确认仓库中存在 `operator_registry/` 和 `compare_onnx.py`。执行人是有内网数据和设备使用权限的 Agent。先记录实际检出的提交，若接口变化，以检出版本的代码为准并列出差异。
 
 **任务目标**　用可复查的证据回答三个问题。
 
@@ -60,7 +60,7 @@ print("Synthetic baseline OK")
 PY
 ```
 
-基线为 26 项测试通过，M1–M9、fallback、tolerance 和三条入口均成功。对照 [实验报告](EXPERIMENT.md)。M6 独立示例 29 μs 加 10% 手工容差后为 31.9 μs。M7 的 45/40 是独立函数的名义和保守边界。上述数值只用于检查程序行为。
+原始基线为 26 项测试通过，加入注册表等改动后本地通过 47 项测试，M1–M9、fallback、tolerance 和三条入口均成功。对照 [实验报告](EXPERIMENT.md)。M6 独立示例 29 μs 加 10% 手工容差后为 31.9 μs。M7 的 45/40 是独立函数的名义和保守边界。上述数值只用于检查程序行为。
 
 若失败，记录首条失败命令、退出码、版本和最小复现。用 `python -m pytest -q M3_mapping/tests` 等命令隔离问题。保留原始失败记录，禁止修改真值迎合输出。可并行清点真实数据，基线未通过时不签发真实精度结论。
 
@@ -87,7 +87,7 @@ git check-ignore "$D/run.yaml" "$O/report.md"
 
 **图与执行一致性**　使用内网 GR 的正式导出流程。让同一权重、同一输入、同一推理模式的 Eager 与 ONNX 在授权环境做数值比对，记录输出形状、最大绝对和相对误差、容差依据和结论。若自定义算子阻塞 ONNX 执行，记录可核验的中间张量和缺口。图结构检查通过不能替代语义验证。
 
-**长度定义**　明确 L 对实际输入的含义，固定 batch、其他动态维、padding、稀疏度、缓存状态和输入分布。CLI 的 `--length` 只覆盖符号 `L`。若导出图使用其他符号，应先在内网适配输入绑定并加测试。分别解析两个合法长度，检查目标张量确实变化。静态图不得仅修改配置就当作多长度图。
+**长度定义**　明确 L 对实际输入的含义，固定 batch、其他动态维、padding、稀疏度、缓存状态和输入分布。CLI 的 `--length` 只覆盖符号 `L`。若使用其他符号，通过 length_axis 指定实际输入和轴并核对绑定。分别解析两个合法长度，检查目标张量确实变化。静态图不得仅修改配置就当作多长度图。
 
 **建议采样设计**　先用一个训练长度走通第 4、5 节，再扩大到多长度。可从 8 个训练、2 个校准、2 个测试长度开始，每长度预热 10 次、有效重复 20 次，按稳定性和资源预算调整并记录。以上是起步建议。高分位延迟验收需要足够的独立样本。所有重复按 L 整组划分。边界补测、外推和新模型另存，不加入本轮拟合。预先确定 SLO、时延统计口径、误差与覆盖率目标。未收到业务阈值时只报告观测值。
 
@@ -97,6 +97,29 @@ git check-ignore "$D/run.yaml" "$O/report.md"
 2. 每次只测一次定义明确的推理窗口。完成预热，固定同步边界，记录主机端从开始到设备完成的 E2E。明确是否含预处理、拷贝和排队。另跑关闭 profiler 的对照估算采集扰动，不能把另一轮测量冒充同一次事件的 E2E。
 3. 保留 rank、stream、任务实例、起止时间、输入输出 shape、dtype、算子调用栈或来源 ID。记录并区分计算、搬运、通信、同步及空隙。异步提交时间不能直接作设备执行时延。不得跨 rank 直接比较时间戳。
 4. 只有明确不重叠的独立开销才加入 gap 和 boundary。禁止用测试集 E2E 减去 Kernel 总和来回填开销。多流重叠或多 rank 时仅做诊断，保留所有事件，在预测配置声明 `multi_stream: true` 或 `overlap: true`，不能据此认证串行边界。
+
+### 3.3 静态与动态 ONNX 配对实验
+
+为同一权重和相同推理条件导出一份动态 ONNX、每个测试长度一份静态 ONNX。完整训练还需覆盖训练和校准长度。记录导出选项、动态轴、文件及外部权重哈希。静态导出应来自模型实际固定输入的导出流程。仓库中自动特化的静态小图仅用于合成验证。
+
+在第 6 节的配置中加入下列字段，按实际文件和序列轴替换。两条路径应使用相同的输入协议、阶段定义和可追溯的节点名。完整训练要求 graph.name 与测量的 graph_id 一致。若发生融合或重命名，先记录差异并核对来源，不能仅为通过校验而改 ID。
+
+```yaml
+graph_mode: dynamic
+onnx: data/raw/gr01/model/gr.onnx
+static_onnx: "data/raw/gr01/model/gr_{L}.onnx"
+length_axis: {input: tokens, axis: 1}
+```
+
+```bash
+python compare_onnx.py --config "$D/run.yaml" --shapes-only --out "$O/shape-check"
+# 完成第 4–6 节的采集与预检后，用此命令一次完成两条路径的基线训练。
+python compare_onnx.py --config "$D/run.yaml" --out "$O/paired"
+```
+
+1. 先查 comparison.csv 的 exported_complete、recovered、still_missing 和 incomplete_ops。只比较双方均成功解析的长度，报告缺文件或不匹配的长度。用 result.json 的 differences 核对节点、依赖、属性、输入输出维度和 dtype。另用相同真实输入比对 Eager、动态和静态模型的输出。结构一致不证明数值等价。
+2. 两端用相同的设备事件、训练拆分和评估协议。将动态和静态的 shape 完整率、未映射节点、L2/L3 比例、留出 MAE、MAPE、容差覆盖率和解析耗时并列。mapping_coverage 为可应用规则的节点占比，不能代替归属准确率。未补齐时不要从另一条路径或测试事件填形状。缺标签只交付结构对照。
+3. 使用 `$O/paired/static/knowledge` 和 `$O/paired/dynamic/knowledge`，分别给 predict.py 与 plan.py 加对应的 `--graph-mode static` 或 `--graph-mode dynamic`，分目录保存结果。比较边界与卡数，注明待验证点。根据误差与维护成本给出选择依据，单独列出需要静态补导的长度及关键节点。
 
 ## 4. 适配原始 Profiling
 
@@ -139,6 +162,7 @@ python -m M1_graph.run --input "$D/model/gr.onnx" --length 16 --out "$O/inventor
 ```bash
 python -m M1_graph.run --input "$D/model/gr.onnx" --length 16 --stages "$D/stages.yaml" --out "$O/M1"
 python -m M2_profiling.run --input "$D/profiles/L16-r001.json" --out "$O/M2"
+python -m operator_registry.run --input "$O/M2/result.json" --out "$O/registry"
 python -m M3_mapping.run --input "$O/M1/graph.json" --profile "$O/M2/result.json" --out "$O/M3"
 python -m M4_features.run --input "$O/M1/graph.json" --profile "$O/M2/result.json" --out "$O/M4"
 ```
@@ -150,7 +174,14 @@ python -m M4_features.run --input "$O/M1/graph.json" --profile "$O/M2/result.jso
 | M3 | records、rules、specs、unresolved_nodes 和节点、时间覆盖率 | 从最耗时的未匹配事件开始人工核验，记录歧义和不支持原因 |
 | M4 | 特征、缺失特征、单位和上下文 | 手算至少一个矩阵乘及一个实际高耗时算子，区分逻辑字节与实测 HBM 流量 |
 
-**映射的限制**　当前 [matcher](M3_mapping/matcher.py) 仅识别默认域 MatMul→MatMulV3、Add、Sigmoid、Mul 及可选尾部 Cast，要求来源唯一、形状与 dtype 匹配。对实际 GR 的融合或其他 Kernel 名称，低覆盖本身是有效发现。需要新增适配时先保留基线，再在内部工作副本加证据、正反例和回归测试。禁止为提高覆盖率直接改名强配。
+**映射的限制**　默认域 MatMul→MatMulV3、Add、Sigmoid、Mul 及尾部 Cast 仅供合成示例。先检查 registry/report.md 和 candidates.json，分别记录名称、类别、提取器的实例和时延覆盖率。真实 Kernel 需按[注册表说明](operator_registry/README.md)核验设备和软件版本，填入含 onnx_op 的一对一绑定，再从 M2 重跑。有来源 ID 时优先核验。缺关联时在单 Rank 单流按语义、形状、dtype 和依赖尝试推断。对实际 GR 的融合或其他 Kernel 名称，低覆盖本身是有效发现。需要新增适配时先保留基线，再在内部工作副本加证据、正反例和回归测试。禁止为提高覆盖率直接改名强配。
+
+**缺关联盲测**　选择已有独立关联证据的训练样本，按下列命令做对照。第二条仅在内存中屏蔽 ID。报告 blind_reference_nodes（基线已关联节点数）、blind_compared（可比较的推断数）、blind_exact（事件 ID 和顺序完全一致的数量）。分开报恢复率和正确率，分母为零时记 N/A。无关联样本可报告推断覆盖率，不能将其视为真实准确率。抽查相同形状的重复层、分支、紧邻 Cast 和高耗时任务。推断规则不能直接认证 SLO。
+
+```bash
+python -m M3_mapping.run --input "$O/M1/graph.json" --profile "$O/M2/result.json" --linked-only --out "$O/M3-linked"
+python -m M3_mapping.run --input "$O/M1/graph.json" --profile "$O/M2/result.json" --mask-links --out "$O/M3-blind"
+```
 
 **进入训练的条件**　至少有可用特征与可靠时延标签。映射不足可单独验证 Kernel 回归或有标签的直接 OP 路径。没有可用标签就停止拟合并提交缺口表。若只有默认估值，标为流程可运行、精度未验证。
 

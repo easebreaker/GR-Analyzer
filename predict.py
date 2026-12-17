@@ -1,5 +1,5 @@
 import time
-from pipeline import args, load, infer, parse_graph
+from pipeline import args, load, infer, load_graph
 from common.io import report, read
 from M9_evaluation.report import evaluate
 
@@ -14,7 +14,7 @@ def main():
         if a.length <= 0:
             raise ValueError("length must be positive")
         spec["L"] = a.length
-    g = parse_graph(c["onnx"], spec, c["stages"])
+    g = load_graph(c, spec)
     r = infer(g, c, load(a.knowledge, c), a.mode)
     if a.reference:
         actual = read(a.reference)
@@ -43,7 +43,7 @@ def main():
     report(
         a.out,
         r,
-        c["onnx"],
+        g["graph_path"],
         start,
         c["synthetic"],
         {

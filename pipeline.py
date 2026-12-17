@@ -2,10 +2,9 @@
 
 import argparse, uuid, time, hashlib
 from pathlib import Path
-from common.io import read, write
+from common.io import read
 from common.schemas import VERSION
-from M1_graph.parser import parse_graph
-from M3_mapping.rule_applier import apply_rules
+from M1_graph.sources import load_graph
 from M5_training.trainer import load_store
 from M6_prediction.predictor import predict_graph
 
@@ -17,7 +16,12 @@ def args(task):
     g.add_argument("--config")
     p.add_argument("--out", required=True, type=Path)
     p.add_argument("--onnx")
-    if task == "train":
+    p.add_argument("--static-onnx", help="Static file pattern with {L}")
+    if task != "compare":
+        p.add_argument("--graph-mode", choices=["dynamic", "static"])
+    if task == "compare":
+        p.add_argument("--shapes-only", action="store_true")
+    if task in ("train", "compare"):
         p.add_argument("--profiles", nargs="+")
     else:
         p.add_argument("--knowledge", required=True, type=Path)
@@ -32,6 +36,13 @@ def args(task):
     c = read(a.config or "configs/demo.yaml")
     if a.onnx:
         c["onnx"] = a.onnx
+    if a.static_onnx:
+        c["static_onnx"] = a.static_onnx
+    if getattr(a, "graph_mode", None):
+        c["graph_mode"] = a.graph_mode
+    c.setdefault("graph_mode", "dynamic")
+    if task != "compare" and c["graph_mode"] == "static" and a.onnx:
+        p.error("static mode uses --static-onnx with a {L} pattern, not --onnx")
     for key in ("stages", "hardware", "fallback"):
         if isinstance(c.get(key), str):
             c[key] = read(c[key])
@@ -42,13 +53,19 @@ def args(task):
 
 
 def digest(path):
-    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+    h = hashlib.sha256()
+    with Path(path).open("rb") as f:
+        for block in iter(lambda: f.read(1024 * 1024), b""):
+            h.update(block)
+    return h.hexdigest()
 
 
 def load(root, c):
     meta = read(root / "manifest.json")
     if meta["schema_version"] != VERSION or meta["synthetic"] != c["synthetic"]:
         raise ValueError("knowledge version or data type mismatch")
+    if meta.get("graph_mode", "dynamic") != c["graph_mode"]:
+        raise ValueError("knowledge graph_mode mismatch")
     for name in ["rules.json", "performance_models/store.json", "tolerance.json"]:
         if digest(root / name) != meta["hashes"][name]:
             raise ValueError("knowledge file mismatch")
@@ -75,15 +92,22 @@ def infer(g, c, k, mode, **options):
         "graph_id": g["graph_id"],
         "run_id": c["run_id"],
     }
-    same = meta["graph_hash"] == digest(g["graph_path"]) and all(
+    expected = (
+        meta.get("graph_hash")
+        if c["graph_mode"] == "dynamic"
+        else meta["graph_hashes"].get(str(g["input_spec"]["L"]))
+    )
+    same = expected == digest(g["graph_path"]) and all(
         ctx.get(key) == v for key, v in meta["execution"].items()
     )
     if same and margins.get(mode) != None and ctx.get("e2e_margin") is None:
         ctx.update(e2e_margin=margins[mode], e2e_calibrated=True)
     result = predict_graph(g, rules, store, ctx, mode)
     if (
-        result["domain_status"] != "in_domain"
+        g["unresolved_shapes"]
+        or result["domain_status"] != "in_domain"
         or result["unresolved_nodes"]
+        or result["inferred_nodes"]
         or result["coverage"] < 1
     ):
         if ctx.pop("e2e_calibrated", False):
@@ -95,5 +119,12 @@ def infer(g, c, k, mode, **options):
             calibration_status="uncalibrated", validation_status="validation_required"
         )
         result["warnings"].append("E2E path requires validation")
-    result.update(context=ctx, knowledge_run_id=meta["run_id"])
+    result.update(
+        context=ctx,
+        knowledge_run_id=meta["run_id"],
+        graph_mode=c["graph_mode"],
+        graph_path=g["graph_path"],
+        shape_stats=g["shape_stats"],
+        unresolved_shapes=g["unresolved_shapes"],
+    )
     return result

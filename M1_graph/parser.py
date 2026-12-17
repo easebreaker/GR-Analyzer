@@ -1,11 +1,13 @@
 import onnx
-from .shape_inference import infer
+from .shape_inference import infer, bindings, intermediate_shapes
 from .stage_partition import partition
 
 
-def parse_graph(onnx_path, input_spec, stage_config):
+def parse_graph(onnx_path, input_spec, stage_config, *, mode="auto", length_axis=None):
     model = onnx.load(str(onnx_path), load_external_data=False)
-    g, tensors = infer(model, input_spec)
+    names_before, complete = intermediate_shapes(model)
+    bound = bindings(model, input_spec, mode, length_axis)
+    g, tensors = infer(model, bound)
     stages = partition(stage_config)
     names = {n.name for n in g.node if n.name}
     used = set()
@@ -65,7 +67,17 @@ def parse_graph(onnx_path, input_spec, stage_config):
         for k, t in tensors.items()
         if t["shape"] is None or any(type(x) != int for x in t["shape"])
     ]
+    missing = sorted(names_before.intersection(unknown))
+    stats = dict(
+        total=len(names_before),
+        exported_complete=len(complete),
+        recovered=len(names_before - complete - set(missing)),
+        missing=missing,
+        complete_ratio=1 - len(missing) / len(names_before) if names_before else None,
+    )
     return dict(
+        graph_mode=mode,
+        shape_stats=stats,
         graph_id=g.name,
         graph_path=str(onnx_path),
         input_spec=input_spec,

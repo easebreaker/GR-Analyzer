@@ -4,6 +4,10 @@
 
 本地 CPU 演示，从 ONNX 与逐实例 Profiling 建立性能知识库，再对新图、未测长度和并行候选做时延分析。仓库仅含合成数据。结果见 [实验报告](EXPERIMENT.md)，原始要求见 [实施任务书](GR_Analyzer_Codex_Implementation_Plan.md)。
 
+## 算子注册表
+
+[M2–M6 共享注册表](operator_registry/README.md)支持离线查询、候选审核和按实例及时延统计覆盖率。安装依赖后运行 `python -m operator_registry.run --demo --out outputs/demo/registry`，查看 [11 个算子的示例报告](operator_registry/examples/report.md)。
+
 ## 运行
 
 在项目根目录执行。当前工作区已有 .venv，可直接从激活开始。新环境按实测 Python 3.9.6、macOS arm64 锁定。其他平台请参考 pyproject.toml 的直接依赖。
@@ -28,6 +32,33 @@ python predict.py --demo --onnx data/fixtures/held_out.onnx --knowledge "$K" --o
 python plan.py --demo --knowledge "$K" --slo-us 55 --out outputs/slo55
 ```
 
+## 静态与动态 ONNX 对照
+
+```bash
+python compare_onnx.py --demo --out outputs/onnx-comparison
+python -m M1_graph.examples.shape_gap --out outputs/gap-input
+python compare_onnx.py --config outputs/gap-input/config.json --shapes-only --out outputs/gap-comparison
+```
+
+第一条命令让两条路径共享同一批 Profiling 和长度拆分，各自训练、校准并在相同留出集评估。第二组仅比较图，不需要实测数据。查看 report.md 汇总、comparison.csv 每个长度的形状完整率、映射和预测，以及 result.json 中按节点 ID 对齐的差异。解析时间包含读取和推断，受缓存影响，不能当作设备执行时延。文件大小不含外部权重。
+
+```yaml
+graph_mode: dynamic
+onnx: data/raw/model_dynamic.onnx
+static_onnx: "data/raw/model_{L}.onnx"
+length_axis: {input: tokens, axis: 1}
+```
+
+将上面字段按实际模型写入配置。静态图也可用长度到文件名的映射，如 `static_onnx: {16: data/raw/a.onnx, 32: data/raw/b.onnx}`。动态路径优先用于同一张图可正确补齐中间形状的情况。静态路径用于按长度导出的图，需准备对应文件。两者均可单独运行，CLI 用 `--graph-mode` 选择。比较入口会自动运行两者。
+
+```bash
+python train.py --demo --graph-mode static --out outputs/static-train
+python predict.py --demo --graph-mode static --knowledge outputs/static-train/knowledge --length 40 --out outputs/static-predict
+python plan.py --demo --graph-mode static --knowledge outputs/static-train/knowledge --out outputs/static-plan
+```
+
+知识库按图模式隔离。静态图按 L 保存文件哈希，未登记的静态文件可估计，但标为待验证。动态新长度可复用同一图的校准，仍需满足环境、形状、映射和适用域检查。单图训练或预测不能跨路径复用知识库。静态规划按长度分别生成局部图，候选文件位于 `candidates[候选ID].by_length`。两条路径的 TP/CP 仅适用于已支持的示例结构。
+
 ## 流程与产物
 
 - [M1 图解析](M1_graph/README.md)、[M2 测定解析](M2_profiling/README.md)、[M3 映射](M3_mapping/README.md)、[M4 特征](M4_features/README.md) 负责 ONNX 校验、形状绑定、事件去重、证据匹配和工作量计算。GraphInfo 只保存解析结果。映射规则仅来自训练长度。
@@ -48,7 +79,7 @@ python plan.py --config data/raw/run.yaml --knowledge outputs/real01/train/knowl
 
 1. 提供相同模型版本的 ONNX 和 PyTorch Eager + CANN 测定，确认导出、融合、动态轴 L 和节点来源。stages 按节点名分组。每个 ProfileRun 一个 JSON，profiles 可为 glob 或路径列表，亦可由 --profiles 指定。CSV 可用配置列表中含 path 和 context 的对象。format.unit 决定时间单位，format.aliases 从标准键映射到原始事件列名。见 [样例](data/fixtures/profile.json) 和 [字段](common/schemas.py)。
 2. 每次测定提供唯一 run_id、model_id、graph_id（ONNX graph.name）、device_id、execution_mode、software_version、parallel_degree、strategy、dtype、input_spec.L。预测配置 context 指定同一环境和固定 dtype，另给出独立估计的 gap_us、boundary_us、sync_us、communication_us。缺省开销按零计，未测项应在外部记录并补测。不能把测试 E2E 反推成预测开销。多流或重叠执行在配置声明 multi_stream 或 overlap。
-3. kernel_events 提供 event_id、kernel_type、shape（输入后接输出）、dtype、duration_us、start_us、end_us、rank、stream、core_type、correlation_id。可选 op_events、stage_events、e2e_us。缺失值用 null 并记录原因。缺标签跳过，缺事件关联不确认映射，缺形状保留缺失特征。仅 count/total_time 的汇总表无法建立实例映射。不同 rank 不直接比较时间戳。重复长度必须属于同一分组。
+3. kernel_events 提供 event_id、kernel_type、shape（输入后接输出）、dtype、duration_us、start_us、end_us、rank、stream、core_type、correlation_id。可选 op_events、stage_events、e2e_us。缺失值用 null 并记录原因。缺标签跳过，缺事件关联时 M3 在单 Rank 单流内尝试唯一匹配，推断结果单独标记并要求验证，缺形状保留缺失特征。仅 count/total_time 的汇总表无法建立实例映射。不同 rank 不直接比较时间戳。重复长度必须属于同一分组。
 4. 仅在已经确认串行或具有相应执行合同的路径解释汇总时延。真实接入先检查少量长度的映射和分阶段时延，再补测边界附近与 TP/CP。没有实测校准、显存和部署证据时不能据此部署。当前未验证任何 msprof 版本、910C 或 910B3。
 
 ## 复用与范围

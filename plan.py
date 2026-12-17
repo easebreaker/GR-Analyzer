@@ -1,5 +1,7 @@
 import time
-from pipeline import args, load, infer, parse_graph
+from pipeline import args, load, infer, load_graph
+from M1_graph.sources import path_for
+from M1_graph.parser import parse_graph
 from common.io import report, write
 from M6_prediction.aggregation import aggregate
 from M7_boundary.boundary_search import search_boundary
@@ -12,7 +14,10 @@ def main():
     a, c = args("plan")
     k = load(a.knowledge, c)
     devices = {h["device_id"]: h for h in c["hardware"]}
-    graph = parse_graph(c["onnx"], c["context"]["input_spec"], c["stages"])
+    spec = dict(c["context"]["input_spec"], L=c["lengths"][0])
+    graph = load_graph(c, spec)
+    if c["graph_mode"] == "static":
+        graph["paths_by_length"] = {L: path_for(c, L) for L in c["lengths"]}
     graph["run_id"] = c["run_id"]
     traces = []
     previous = {}
@@ -23,8 +28,11 @@ def main():
         p = candidate["p"]
         rows = []
         for rank, path in enumerate(candidate["rank_graph_paths"]):
-            local = parse_graph(
-                path, {**graph["input_spec"], "L": candidate["local_L"]}, c["stages"]
+            local_spec = dict(spec, L=candidate["local_L"])
+            local = (
+                load_graph(c, local_spec)
+                if p == 1
+                else parse_graph(path, local_spec, c["stages"])
             )
             # Model isolated rank work with the serial reference context. No parallel calibration.
             r = infer(local, c, k, a.mode, device_id=device)
@@ -63,7 +71,7 @@ def main():
                         "warnings",
                         "overhead_us",
                     )
-                }
+                },
             )
         )
         return r
@@ -77,7 +85,9 @@ def main():
         predict,
         search_boundary,
     )
-    table.update(slo_us=slo, knowledge_run_id=k[-1]["run_id"])
+    table.update(
+        graph_mode=c["graph_mode"], slo_us=slo, knowledge_run_id=k[-1]["run_id"]
+    )
     write(a.out / "traces.json", traces)
     write(
         a.out / "strategies.csv",
@@ -90,7 +100,7 @@ def main():
     report(
         a.out,
         table,
-        c["onnx"],
+        c["static_onnx"] if c["graph_mode"] == "static" else c["onnx"],
         start,
         c["synthetic"],
         {d: obj["intervals"] for d, obj in table["devices"].items()},

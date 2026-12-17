@@ -5,6 +5,7 @@ def matches(row, m):
     return (
         environment(row["context"]) == m["context"]
         and row["granularity"] == m["granularity"]
+        and row.get("name_kind") == m.get("name_kind")
         and row["category"] == m["category"]
         and m["signature"] in (None, row["signature"])
     )
@@ -13,11 +14,12 @@ def matches(row, m):
 def groups(data):
     seen = set()
     for split, row in data:
-        if split != "train":
+        if split != "train" or row["category"] == "Unknown":
             continue
         for sig in (row["signature"], None):
             m = dict(
                 signature=sig,
+                name_kind=row.get("name_kind"),
                 category=row["category"],
                 granularity=row["granularity"],
                 context=environment(row["context"]),

@@ -4,6 +4,7 @@ import numpy as np
 import sklearn
 from common.io import read, write
 from common.schemas import VERSION
+from operator_registry import registry
 from .dataset import length, partition
 from .empirical import fit, predict
 from .model_selection import select
@@ -20,13 +21,26 @@ def load_store(path):
     store = read(Path(path) / "store.json")
     if store["schema_version"] != VERSION:
         raise ValueError("schema mismatch")
+    if store.get("registry_version") != registry().version:
+        raise ValueError("operator registry changed, retrain the knowledge store")
     return store
 
 
 def train_models(features, split_config, model_config):
     data = partition(features, split_config)
+    reg = registry()
+    data = [(k, reg.feature_row(r, training=True)) for k, r in data]
+    skipped = sorted(
+        {
+            str(r["signature"])
+            for k, r in data
+            if k == "train" and r["category"] == "Unknown"
+        }
+    )
     store = dict(
+        skipped_signatures=skipped,
         schema_version=VERSION,
+        registry_version=registry().version,
         run_id=model_config.get("run_id", data[0][1]["context"]["run_id"]),
         models=[],
         fallback={},

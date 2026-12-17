@@ -26,6 +26,7 @@ def predict_graph(graph, rule_store, model_store, context, mode):
                 resolve(r),
                 owner_node_id=s["owner_node_id"],
                 kernel_type=s["kernel_type"],
+                mapping_status=s["mapping_status"],
             )
         )
     nodes = []
@@ -43,8 +44,28 @@ def predict_graph(graph, rule_store, model_store, context, mode):
             result = kernel
             kernels.extend(children)
         nodes.append(dict(result, stage_id=n["stage_id"]))
+    inferred = sorted(
+        {k["owner_node_id"] for k in kernels if k["mapping_status"] == "inferred"}
+    )
+    contract = context
+    if inferred:
+        contract = dict(context, e2e_calibrated=False)
+    result = aggregate(nodes, contract)
+    if inferred:
+        result.update(
+            calibration_status="uncalibrated", validation_status="validation_required"
+        )
+        result["warnings"].append(
+            "inferred mapping requires validation: " + ", ".join(inferred)
+        )
+    if graph.get("unresolved_shapes"):
+        result.update(
+            calibration_status="uncalibrated", validation_status="validation_required"
+        )
+        result["warnings"].append("unresolved tensor shapes")
     return dict(
-        aggregate(nodes, context),
+        result,
+        inferred_nodes=inferred,
         kernels=kernels,
         unresolved_nodes=unresolved,
         mode=mode,

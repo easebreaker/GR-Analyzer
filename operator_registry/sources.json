@@ -1,0 +1,69 @@
+{
+  "cannbot-knowledge": {
+    "repo": "https://gitcode.com/cann/cannbot-knowledge",
+    "revision": "e86ed7ca9a036149ec99223c5fce79bd2e9aeb17",
+    "paths": {
+      "knowledge/ops/ascendc/operators/aclnn/nn/activation/swish.md": "7e5a05c3f6078c31d625e55d81e789a99a95f12b85c196ec48335d10b3809996",
+      "knowledge/ops/ascendc/operators/aclnn/nn/index/gather_v2_950.md": "022eae3e5747cf82197f7a61c6e9cfdfd75033be9b3e015f0d8cf4d21ba59ce3",
+      "knowledge/ops/ascendc/operators/aclnn/transformer/attention/flash_attention_score_950.md": "ef7f5b70233c6e744f2638d037ff3448a5ecf4279d9b42e011fe87bd50d9c575"
+    },
+    "mirror": "https://github.com/hicann/cannbot-knowledge"
+  },
+  "hccl": {
+    "repo": "https://github.com/hicann/hccl",
+    "revision": "9653cc0fb596c7c0e08c57d1c52456d733786b43",
+    "paths": {
+      "docs/zh/api_ref/comm_op_interface/HcclAllReduce.md": "a69709b0ec14d9aed761ea86dd90a3b4a818affb2ff6e49b2e172a09c863c73d",
+      "include/hccl.h": "5a13a9cffd35b54c5ed654f0cf991a209b83f327ede8b864c4f0e3dbe7a69ca8",
+      "src/common/op_graph/ops_proto_hccl.h": "a0d913d8523d26f7323b864ca502789e7542b800a51f7928df301f5c131d8a85",
+      "docs/zh/api_ref/comm_op_interface/HcclAllGather.md": "6e4a1ea5093ec0fe139493e1171ef35e832b4f29c6e0f3a89e6d87ed1b2e4ee7"
+    }
+  },
+  "ops-cv": {
+    "repo": "https://github.com/hicann/ops-cv",
+    "revision": "288e8e555aac6d09a1a33cd91e7063668e876908",
+    "paths": {
+      "docs/zh/op_list.md": "8b9770af351c7f159a196de5f752acd25a1971f17557234df1d07ee00b482313",
+      "image/resize_nearest_neighbor_v2/op_host/resize_nearest_neighbor_v2_def.cpp": "b2e2d316e2568c5e0f14816041263c1f82d7b40078b9b16fa69d1aac42c091ca",
+      "docs/zh/op_api_list.md": "3eb4b4b0b591a357e5e0a7a922af1cc3b7240b114762c41d8754637e5db4957c"
+    }
+  },
+  "ops-math": {
+    "repo": "https://github.com/hicann/ops-math",
+    "revision": "f641ed27235e48d61ccdb7644475a7e3f9953577",
+    "paths": {
+      "docs/zh/op_list.md": "02373a0b5c41d778fa419daae902b78e6d1edf4656c892ab3884647a10802b90",
+      "conversion/concat_d/op_host/concat_d_def.cpp": "adb7eb14da2f7ac50fe9815b808baa0b4262640c75c73199eb7713f4ee1621fd",
+      "conversion/transpose/op_host/transpose_def.cpp": "1668cc0abdc1d506f2fb5b8837737f0944433706f330164ed5e802b40fc9756b",
+      "math/add/op_host/add_def.cpp": "c624246696e2dce27bd50ba6df25843b7d4e123f017ce815572cee26e1c89cbe",
+      "math/cast/op_host/cast_def.cpp": "466d9ed8b7405928ec3beb1d4bb6bd28d014e224c81476606531cb28a22577f5",
+      "math/mul/op_host/mul_def.cpp": "35fe04e266a3354fc9a14288be9009cefe96b6eb8be8cd1e8c5a89611c9e9759",
+      "math/reduce_sum/op_host/reduce_sum_def.cpp": "916ed56b483ff29aadb98e62b83b5b28381b9115e283cff45b16ca71e8c04bfe",
+      "math/sub/op_host/sub_def.cpp": "e581a0b16b4cfe5e6c9cb81931e09c3e87cea07749b438127e11dc0527d13322",
+      "docs/zh/op_api_list.md": "c4ea41b7400ae37aec7913bef242b0ecf92a3092d07c0e7d40fdb4e934449a40"
+    }
+  },
+  "ops-nn": {
+    "repo": "https://github.com/hicann/ops-nn",
+    "revision": "2db344479e40b53ec907ee7c39debc8534f79971",
+    "paths": {
+      "docs/zh/op_list.md": "efa61e4321b16200a42930ff06b099e904dc9b52de1472a209d46cc71a400f67",
+      "activation/relu/op_host/relu_def.cpp": "56d418180b7e3951e86477c3cce4ffcadefa9102f2a1a01ecad165a6b77ed48c",
+      "activation/sigmoid/op_host/sigmoid_def.cpp": "a89f1de59a6a338c268062870d064fbd122c1964466f49e6a51aadec8fdaddaf",
+      "activation/swish/op_host/swish_def.cpp": "341078acdd7f70fd3f37840d8ea5f6d62aa3caebc34b0bc722fc30a0d134bc7a",
+      "index/gather_v2/op_host/gather_v2_def.cpp": "ef232e5de53efe79ccdae2feef2f68fd0e26ebd58e806c13f285b906e85260c8",
+      "matmul/batch_mat_mul_v2/op_host/batch_mat_mul_v2_def.cpp": "c094bd13c673542a5e1676375c83a69473b38e33f053fdaf7fd8c929eb384d6b",
+      "matmul/mat_mul_v3/op_host/mat_mul_v3_def.cpp": "0b87d9451aa3a1b9f337a8ce742173e479994098629ca174f39b5353e9858a5c",
+      "docs/zh/op_api_list.md": "b9cc63fed47fca58f946f7cefef8148c1bcfa11299f008324a259c6a3bcd76b5"
+    }
+  },
+  "ops-transformer": {
+    "repo": "https://github.com/hicann/ops-transformer",
+    "revision": "91de0d9959ab57be7fcbef8b0592d16c242c5955",
+    "paths": {
+      "docs/zh/op_list.md": "d188ef5303a5a97bc4cdb34c44cc4756f8faa848f90af0ad330771a93d0aa185",
+      "attention/flash_attention_score/op_host/flash_attention_score_def.cpp": "3a3297082f7628c697daaae8f08fda4657605f3f868251cdb5ff99c654bbb9d2",
+      "docs/zh/op_api_list.md": "a89e942dd4ae4a6db386a27a8ff987dbcd9e3422e324f1283a1c78cf81ebb406"
+    }
+  }
+}

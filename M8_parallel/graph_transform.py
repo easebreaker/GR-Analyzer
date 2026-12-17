@@ -5,7 +5,7 @@ from common.schemas import VERSION
 from .templates import cp, tp
 
 
-def pattern(g):
+def pattern(g, fixed_length=None):
     error = ValueError("unsupported_template")
     if (
         len(g.input) != 1
@@ -47,7 +47,11 @@ def pattern(g):
         if (
             t.elem_type != onnx.TensorProto.FLOAT16
             or len(dims) != 2
-            or dims[0].dim_param != "L"
+            or (
+                dims[0].dim_value != fixed_length
+                if fixed_length is not None
+                else dims[0].dim_param != "L"
+            )
             or dims[1].dim_value != width
         ):
             raise error
@@ -86,7 +90,10 @@ def transform(graph, stage_id, strategy, p):
     model = onnx.load(str(path))
     onnx.checker.check_model(model)
     try:
-        names, size = pattern(model.graph)
+        names, size = pattern(
+            model.graph,
+            graph["input_spec"]["L"] if graph.get("graph_mode") == "static" else None,
+        )
         if strategy == "tp":
             locals_ = list(tp.split(model, names, p))
             result.update(

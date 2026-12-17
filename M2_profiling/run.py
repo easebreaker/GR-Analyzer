@@ -26,6 +26,9 @@ def main():
         "events": len(result["kernel_events"]),
         "sum_known_us": sum(e["duration_us"] or 0 for e in result["kernel_events"]),
     }
+    from operator_registry.run import analyze
+
+    metrics["operator_coverage"] = analyze(result)["metrics"]
     warnings = result["warnings"]
     report(
         args.out,

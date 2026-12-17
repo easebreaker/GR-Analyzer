@@ -1,5 +1,8 @@
 synthetic: true
+graph_mode: dynamic
 onnx: data/fixtures/graph.onnx
+static_onnx: "data/fixtures/static/graph_{L}.onnx"
+length_axis: {input: X, axis: 0}
 stages: configs/stages.yaml
 hardware: configs/hardware.yaml
 fallback: configs/fallback.yaml

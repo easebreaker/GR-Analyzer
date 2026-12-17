@@ -2,7 +2,7 @@ import glob, time
 import numpy as np
 from common.io import report, read, write
 from common.schemas import validate, VERSION
-from pipeline import args, digest, parse_graph
+from pipeline import args, digest, load_graph
 from M2_profiling.parser import parse_profile
 from M3_mapping.rule_builder import build_rules
 from M4_features.extractor import extract_op_features, extract_kernel_features
@@ -34,9 +34,10 @@ def samples(g, p):
         )
 
 
-def main():
+def run(a, c):
     start = time.perf_counter()
-    a, c = args("train")
+    graph_hashes = {}
+    seen_paths = {}
     files = a.profiles or c["profiles"]
     if isinstance(files, str):
         files = sorted(glob.glob(files))
@@ -59,7 +60,13 @@ def main():
             raise ValueError("duplicate run")
         ids.add(ctx["run_id"])
         (name,) = [key for key, v in split.items() if ctx["input_spec"]["L"] in v]
-        g = parse_graph(c["onnx"], ctx["input_spec"], c["stages"])
+        g = load_graph(c, ctx["input_spec"])
+        path = g["graph_path"]
+        if path not in seen_paths:
+            seen_paths[path] = digest(path)
+        graph_hashes[str(ctx["input_spec"]["L"])] = seen_paths[path]
+        if g["unresolved_shapes"]:
+            warnings.append(f"{path}: {len(g['unresolved_shapes'])} unresolved shapes")
         g.update(context=ctx)
         if not c["synthetic"] and not ctx.get("dtype"):
             raise ValueError("provide dtype in real profiling context")
@@ -73,7 +80,17 @@ def main():
         groups[name].append((g, p))
         rows.extend(samples(g, p))
         if name == "train":
-            for rule in build_rules(g, p)[1]:
+            for flag in ("multi_stream", "overlap"):
+                if c["context"].get(flag):
+                    ctx[flag] = True
+            if c["context"].get("mapping_policy") == "linked_only":
+                ctx["mapping_policy"] = "linked_only"
+            records, built = build_rules(g, p)
+            write(
+                a.out / "mapping" / f"sample-{len(groups[name]):04d}.json",
+                dict(run_id=ctx["run_id"], schema_version=VERSION, records=records),
+            )
+            for rule in built:
                 stored = rules.setdefault(
                     rule["rule_id"],
                     dict(rule, validated_domain={"input_specs": []}, training_runs=[]),
@@ -84,6 +101,10 @@ def main():
     store = train_models(
         rows, split, dict(out=root / "performance_models", run_id=c["run_id"])
     )
+    if store["skipped_signatures"]:
+        warnings.append(dict(unclassified_or_reserved=store["skipped_signatures"]))
+    if not store["models"]:
+        warnings.append("No trainable models. Inspect registry evidence and shapes.")
     write(a.out / "curves.csv", store["curves"])
     execution = {
         **environment(dict(c["context"], synthetic=c["synthetic"])),
@@ -109,7 +130,8 @@ def main():
         calibrated_lengths = set()
         for g, p in groups["calibration"]:
             if (
-                p["context"].get("multi_stream")
+                g["unresolved_shapes"]
+                or p["context"].get("multi_stream")
                 or p["e2e_us"] is None
                 or environment(p["context"]) != environment(execution)
             ):
@@ -119,6 +141,7 @@ def main():
                 r["domain_status"] != "in_domain"
                 or r["coverage"] < 1
                 or r["unresolved_nodes"]
+                or r["inferred_nodes"]
             ):
                 continue
             calibrated_lengths.add(g["input_spec"]["L"])
@@ -156,17 +179,27 @@ def main():
                 for y in r[idkey + "s"]:
                     pair(level, y["object_id"], y, labels.get(y["object_id"]))
             if mode == "kernel" and c["synthetic"]:
+                node_ids = {n["node_id"] for n in g["nodes"]}
+                complete = bool(p["kernel_events"]) and all(
+                    e.get("correlation_id") in node_ids for e in p["kernel_events"]
+                )
                 for n in g["nodes"]:
                     key = n["node_id"]
                     observed = [
-                        e for e in p["kernel_events"] if e["correlation_id"] == key
+                        e
+                        for e in p["kernel_events"]
+                        if complete and e["correlation_id"] == key
                     ]
                     predicted = [e for e in r["kernels"] if e["owner_node_id"] == key]
                     if not bare:
                         mappings.append(
                             dict(
                                 event_ids=[e["kernel_type"] for e in predicted],
-                                truth=[e["kernel_type"] for e in observed],
+                                truth=(
+                                    [e["kernel_type"] for e in observed]
+                                    if complete
+                                    else None
+                                ),
                             )
                         )
                     for y, t in zip(predicted, observed):
@@ -201,11 +234,19 @@ def main():
             hashes=hashes,
             execution=execution,
             split=split,
-            graph_hash=digest(c["onnx"]),
+            registry_version=store["registry_version"],
+            graph_mode=c["graph_mode"],
+            graph_hashes=graph_hashes,
+            graph_hash=(
+                next(iter(seen_paths.values()))
+                if c["graph_mode"] == "dynamic"
+                else None
+            ),
         ),
     )
     result = dict(
         **meta,
+        graph_mode=c["graph_mode"],
         models=len(store["models"]),
         rules=len(rules),
         split=split,
@@ -214,7 +255,8 @@ def main():
     )
     save(a.out, result, files, start, c["synthetic"])
     report(a.out, result, files, start, c["synthetic"], result, warnings)
+    return result
 
 
 if __name__ == "__main__":
-    main()
+    run(*args("train"))
