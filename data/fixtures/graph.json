@@ -1,0 +1,287 @@
+{
+  "schema_version": "0.1",
+  "run_id": "demo-16",
+  "graph_id": "toy",
+  "context": {
+    "run_id": "demo-16",
+    "model_id": "toy",
+    "graph_id": "toy",
+    "device_id": "cpu_sim",
+    "execution_mode": "serial",
+    "software_version": "1",
+    "parallel_degree": 1,
+    "strategy": "serial",
+    "input_spec": {
+      "L": 16
+    },
+    "synthetic": true
+  },
+  "input_spec": {
+    "L": 16
+  },
+  "graph_path": "data/fixtures/graph.onnx",
+  "nodes": [
+    {
+      "node_id": "n0",
+      "op_type": "MatMul",
+      "domain": "",
+      "attrs": {},
+      "inputs": [
+        "X",
+        "W"
+      ],
+      "outputs": [
+        "H"
+      ],
+      "input_shapes": [
+        [
+          16,
+          4
+        ],
+        [
+          4,
+          8
+        ]
+      ],
+      "output_shapes": [
+        [
+          16,
+          8
+        ]
+      ],
+      "dtypes": [
+        "float16",
+        "float16",
+        "float16"
+      ],
+      "stage_id": "A",
+      "source_ids": [
+        "n0"
+      ],
+      "dependencies": []
+    },
+    {
+      "node_id": "n1",
+      "op_type": "Add",
+      "domain": "",
+      "attrs": {},
+      "inputs": [
+        "H",
+        "Bias"
+      ],
+      "outputs": [
+        "A"
+      ],
+      "input_shapes": [
+        [
+          16,
+          8
+        ],
+        [
+          8
+        ]
+      ],
+      "output_shapes": [
+        [
+          16,
+          8
+        ]
+      ],
+      "dtypes": [
+        "float16",
+        "float16",
+        "float16"
+      ],
+      "stage_id": "A",
+      "source_ids": [
+        "n1"
+      ],
+      "dependencies": [
+        "n0"
+      ]
+    },
+    {
+      "node_id": "n2",
+      "op_type": "Sigmoid",
+      "domain": "",
+      "attrs": {},
+      "inputs": [
+        "A"
+      ],
+      "outputs": [
+        "S"
+      ],
+      "input_shapes": [
+        [
+          16,
+          8
+        ]
+      ],
+      "output_shapes": [
+        [
+          16,
+          8
+        ]
+      ],
+      "dtypes": [
+        "float16",
+        "float16"
+      ],
+      "stage_id": "B",
+      "source_ids": [
+        "n2"
+      ],
+      "dependencies": [
+        "n1"
+      ]
+    },
+    {
+      "node_id": "n3",
+      "op_type": "Mul",
+      "domain": "",
+      "attrs": {},
+      "inputs": [
+        "A",
+        "S"
+      ],
+      "outputs": [
+        "M"
+      ],
+      "input_shapes": [
+        [
+          16,
+          8
+        ],
+        [
+          16,
+          8
+        ]
+      ],
+      "output_shapes": [
+        [
+          16,
+          8
+        ]
+      ],
+      "dtypes": [
+        "float16",
+        "float16",
+        "float16"
+      ],
+      "stage_id": "B",
+      "source_ids": [
+        "n3"
+      ],
+      "dependencies": [
+        "n1",
+        "n2"
+      ]
+    },
+    {
+      "node_id": "n4",
+      "op_type": "MatMul",
+      "domain": "",
+      "attrs": {},
+      "inputs": [
+        "M",
+        "W2"
+      ],
+      "outputs": [
+        "Y"
+      ],
+      "input_shapes": [
+        [
+          16,
+          8
+        ],
+        [
+          8,
+          4
+        ]
+      ],
+      "output_shapes": [
+        [
+          16,
+          4
+        ]
+      ],
+      "dtypes": [
+        "float16",
+        "float16",
+        "float16"
+      ],
+      "stage_id": "B",
+      "source_ids": [
+        "n4"
+      ],
+      "dependencies": [
+        "n3"
+      ]
+    }
+  ],
+  "tensors": {
+    "X": {
+      "shape": [
+        16,
+        4
+      ],
+      "dtype": "float16"
+    },
+    "W": {
+      "shape": [
+        4,
+        8
+      ],
+      "dtype": "float16"
+    },
+    "Bias": {
+      "shape": [
+        8
+      ],
+      "dtype": "float16"
+    },
+    "W2": {
+      "shape": [
+        8,
+        4
+      ],
+      "dtype": "float16"
+    },
+    "Y": {
+      "shape": [
+        16,
+        4
+      ],
+      "dtype": "float16"
+    },
+    "H": {
+      "shape": [
+        16,
+        8
+      ],
+      "dtype": "float16"
+    },
+    "A": {
+      "shape": [
+        16,
+        8
+      ],
+      "dtype": "float16"
+    },
+    "S": {
+      "shape": [
+        16,
+        8
+      ],
+      "dtype": "float16"
+    },
+    "M": {
+      "shape": [
+        16,
+        8
+      ],
+      "dtype": "float16"
+    }
+  },
+  "unresolved_shapes": []
+}

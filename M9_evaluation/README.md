@@ -1,0 +1,1 @@
+运行 `python -m M9_evaluation.run --demo --out outputs/demo/M9` 或用 `--input M9_evaluation/examples/input.json` 替代 --demo。按粒度、ID、context 严格配对。缺真值跳过精度，MAPE 排除零真值，以比例表示。SLO 违反率分母是 safe 通过的样本。config 可传 mapping 数组（event_ids、truth）、boundary 预测与真值对、devices 设备数对列表。输出 result.json、report.json、report.md 和 metrics.csv。示例 MAE 2 us、MAPE 10%、覆盖 2/3。诊断仅供排查。

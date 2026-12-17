@@ -1,0 +1,202 @@
+{
+  "schema_version": "0.1",
+  "run_id": "demo-96",
+  "context": {
+    "run_id": "demo-96",
+    "model_id": "toy",
+    "graph_id": "toy",
+    "device_id": "cpu_sim",
+    "execution_mode": "serial",
+    "software_version": "1",
+    "parallel_degree": 1,
+    "strategy": "serial",
+    "input_spec": {
+      "L": 96
+    },
+    "synthetic": true
+  },
+  "kernel_events": [
+    {
+      "event_id": "L96-e0",
+      "kernel_type": "MatMulV3",
+      "shape": [
+        [
+          96,
+          4
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          96,
+          8
+        ]
+      ],
+      "dtype": "float16",
+      "duration_us": 60.0,
+      "start_us": 0,
+      "end_us": 60.0,
+      "rank": 0,
+      "stream": 0,
+      "core_type": "synthetic",
+      "correlation_id": "n0"
+    },
+    {
+      "event_id": "L96-e1",
+      "kernel_type": "Add",
+      "shape": [
+        [
+          96,
+          8
+        ],
+        [
+          8
+        ],
+        [
+          96,
+          8
+        ]
+      ],
+      "dtype": "float16",
+      "duration_us": 12.0,
+      "start_us": 60.0,
+      "end_us": 72.0,
+      "rank": 0,
+      "stream": 0,
+      "core_type": "synthetic",
+      "correlation_id": "n1"
+    },
+    {
+      "event_id": "L96-e2",
+      "kernel_type": "Sigmoid",
+      "shape": [
+        [
+          96,
+          8
+        ],
+        [
+          96,
+          8
+        ]
+      ],
+      "dtype": "float16",
+      "duration_us": 18.0,
+      "start_us": 72.0,
+      "end_us": 90.0,
+      "rank": 0,
+      "stream": 0,
+      "core_type": "synthetic",
+      "correlation_id": "n2"
+    },
+    {
+      "event_id": "L96-e3",
+      "kernel_type": "Mul",
+      "shape": [
+        [
+          96,
+          8
+        ],
+        [
+          96,
+          8
+        ],
+        [
+          96,
+          8
+        ]
+      ],
+      "dtype": "float16",
+      "duration_us": 12.0,
+      "start_us": 90.0,
+      "end_us": 102.0,
+      "rank": 0,
+      "stream": 0,
+      "core_type": "synthetic",
+      "correlation_id": "n3"
+    },
+    {
+      "event_id": "L96-e4",
+      "kernel_type": "MatMulV3",
+      "shape": [
+        [
+          96,
+          8
+        ],
+        [
+          8,
+          4
+        ],
+        [
+          96,
+          4
+        ]
+      ],
+      "dtype": "float16",
+      "duration_us": 48.0,
+      "start_us": 102.0,
+      "end_us": 150.0,
+      "rank": 0,
+      "stream": 0,
+      "core_type": "synthetic",
+      "correlation_id": "n4"
+    },
+    {
+      "event_id": "L96-e5",
+      "kernel_type": "Cast",
+      "shape": [
+        [
+          96,
+          4
+        ],
+        [
+          96,
+          4
+        ]
+      ],
+      "dtype": "float16",
+      "duration_us": 6.0,
+      "start_us": 150.0,
+      "end_us": 156.0,
+      "rank": 0,
+      "stream": 0,
+      "core_type": "synthetic",
+      "correlation_id": "n4"
+    }
+  ],
+  "op_events": [
+    {
+      "node_id": "n0",
+      "duration_us": 60.0
+    },
+    {
+      "node_id": "n1",
+      "duration_us": 12.0
+    },
+    {
+      "node_id": "n2",
+      "duration_us": 18.0
+    },
+    {
+      "node_id": "n3",
+      "duration_us": 12.0
+    },
+    {
+      "node_id": "n4",
+      "duration_us": 54.0
+    }
+  ],
+  "stage_events": [
+    {
+      "stage_id": "A",
+      "duration_us": 72.0
+    },
+    {
+      "stage_id": "B",
+      "duration_us": 84.0
+    }
+  ],
+  "gap_us": 2,
+  "boundary_us": 1,
+  "e2e_us": 159.0
+}

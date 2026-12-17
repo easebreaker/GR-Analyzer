@@ -1,0 +1,5 @@
+- device_id: cpu_sim
+  strategies: [tp,cp]
+  allow_estimates: true
+  sync_us: 1
+  bytes_per_us: 1000

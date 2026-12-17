@@ -1,0 +1,22 @@
+synthetic: true
+onnx: data/fixtures/graph.onnx
+stages: configs/stages.yaml
+hardware: configs/hardware.yaml
+fallback: configs/fallback.yaml
+profiles: data/fixtures/runs/*.json
+split:
+  train: [8,16,32,48,64,96,160,256]
+  calibration: [24,128]
+  test: [192,224]
+context:
+  model_id: toy
+  device_id: cpu_sim
+  execution_mode: serial
+  software_version: '1'
+  strategy: serial
+  parallel_degree: 1
+  input_spec: {L: 40}
+  gap_us: 2
+  boundary_us: 1
+lengths: [8,16,24,32,40,48,56,64,72,80,88,96,104,112,120,128,144,160,176,192,208,224,240,256]
+slo_us: 75

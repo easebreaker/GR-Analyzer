@@ -1,0 +1,7 @@
+event_id,kernel_type,shape,dtype,duration_us,start_us,end_us,rank,stream,core_type,correlation_id
+L16-e0,MatMulV3,"[[16, 4], [4, 8], [16, 8]]",float16,10.0,0,10.0,0,0,synthetic,n0
+L16-e1,Add,"[[16, 8], [8], [16, 8]]",float16,2.0,10.0,12.0,0,0,synthetic,n1
+L16-e2,Sigmoid,"[[16, 8], [16, 8]]",float16,3.0,12.0,15.0,0,0,synthetic,n2
+L16-e3,Mul,"[[16, 8], [16, 8], [16, 8]]",float16,2.0,15.0,17.0,0,0,synthetic,n3
+L16-e4,MatMulV3,"[[16, 8], [8, 4], [16, 4]]",float16,8.0,17.0,25.0,0,0,synthetic,n4
+L16-e5,Cast,"[[16, 4], [16, 4]]",float16,1.0,25.0,26.0,0,0,synthetic,n4

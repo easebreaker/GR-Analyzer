@@ -1,0 +1,5186 @@
+[
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-8",
+    "object_id": "L8-e0",
+    "granularity": "kernel",
+    "signature": "MatMulV3",
+    "category": "Matrix",
+    "features": {
+      "numel": 64,
+      "logical_bytes": 256,
+      "flops": 512
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes",
+      "flops": "count"
+    },
+    "context": {
+      "run_id": "demo-8",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 8
+      },
+      "synthetic": true
+    },
+    "label_us": 5.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-8",
+    "object_id": "L8-e1",
+    "granularity": "kernel",
+    "signature": "Add",
+    "category": "Elementwise",
+    "features": {
+      "numel": 64,
+      "logical_bytes": 272,
+      "flops": 64
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes",
+      "flops": "count"
+    },
+    "context": {
+      "run_id": "demo-8",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 8
+      },
+      "synthetic": true
+    },
+    "label_us": 1.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-8",
+    "object_id": "L8-e2",
+    "granularity": "kernel",
+    "signature": "Sigmoid",
+    "category": "Elementwise",
+    "features": {
+      "numel": 64,
+      "logical_bytes": 256,
+      "flops": 64
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes",
+      "flops": "count"
+    },
+    "context": {
+      "run_id": "demo-8",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 8
+      },
+      "synthetic": true
+    },
+    "label_us": 1.5,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-8",
+    "object_id": "L8-e3",
+    "granularity": "kernel",
+    "signature": "Mul",
+    "category": "Elementwise",
+    "features": {
+      "numel": 64,
+      "logical_bytes": 384,
+      "flops": 64
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes",
+      "flops": "count"
+    },
+    "context": {
+      "run_id": "demo-8",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 8
+      },
+      "synthetic": true
+    },
+    "label_us": 1.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-8",
+    "object_id": "L8-e4",
+    "granularity": "kernel",
+    "signature": "MatMulV3",
+    "category": "Matrix",
+    "features": {
+      "numel": 32,
+      "logical_bytes": 256,
+      "flops": 512
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes",
+      "flops": "count"
+    },
+    "context": {
+      "run_id": "demo-8",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 8
+      },
+      "synthetic": true
+    },
+    "label_us": 4.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-8",
+    "object_id": "L8-e5",
+    "granularity": "kernel",
+    "signature": "Cast",
+    "category": "Movement",
+    "features": {
+      "numel": 32,
+      "logical_bytes": 128
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes"
+    },
+    "context": {
+      "run_id": "demo-8",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 8
+      },
+      "synthetic": true
+    },
+    "label_us": 0.5,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-8",
+    "object_id": "n0",
+    "granularity": "op",
+    "signature": "MatMul",
+    "category": "Matrix",
+    "features": {
+      "numel": 64,
+      "logical_bytes": 256,
+      "flops": 512
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes",
+      "flops": "count"
+    },
+    "context": {
+      "run_id": "demo-8",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 8
+      },
+      "synthetic": true
+    },
+    "label_us": 5.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-8",
+    "object_id": "n1",
+    "granularity": "op",
+    "signature": "Add",
+    "category": "Elementwise",
+    "features": {
+      "numel": 64,
+      "logical_bytes": 272,
+      "flops": 64
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes",
+      "flops": "count"
+    },
+    "context": {
+      "run_id": "demo-8",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 8
+      },
+      "synthetic": true
+    },
+    "label_us": 1.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-8",
+    "object_id": "n2",
+    "granularity": "op",
+    "signature": "Sigmoid",
+    "category": "Elementwise",
+    "features": {
+      "numel": 64,
+      "logical_bytes": 256,
+      "flops": 64
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes",
+      "flops": "count"
+    },
+    "context": {
+      "run_id": "demo-8",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 8
+      },
+      "synthetic": true
+    },
+    "label_us": 1.5,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-8",
+    "object_id": "n3",
+    "granularity": "op",
+    "signature": "Mul",
+    "category": "Elementwise",
+    "features": {
+      "numel": 64,
+      "logical_bytes": 384,
+      "flops": 64
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes",
+      "flops": "count"
+    },
+    "context": {
+      "run_id": "demo-8",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 8
+      },
+      "synthetic": true
+    },
+    "label_us": 1.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-8",
+    "object_id": "n4",
+    "granularity": "op",
+    "signature": "MatMul",
+    "category": "Matrix",
+    "features": {
+      "numel": 32,
+      "logical_bytes": 256,
+      "flops": 512
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes",
+      "flops": "count"
+    },
+    "context": {
+      "run_id": "demo-8",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 8
+      },
+      "synthetic": true
+    },
+    "label_us": 4.5,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-8",
+    "object_id": "A",
+    "granularity": "stage",
+    "signature": "A",
+    "category": "Stage",
+    "features": {
+      "L": 8
+    },
+    "feature_units": {
+      "L": "count"
+    },
+    "context": {
+      "run_id": "demo-8",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 8
+      },
+      "synthetic": true
+    },
+    "label_us": 6.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-8",
+    "object_id": "B",
+    "granularity": "stage",
+    "signature": "B",
+    "category": "Stage",
+    "features": {
+      "L": 8
+    },
+    "feature_units": {
+      "L": "count"
+    },
+    "context": {
+      "run_id": "demo-8",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 8
+      },
+      "synthetic": true
+    },
+    "label_us": 7.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-16",
+    "object_id": "L16-e0",
+    "granularity": "kernel",
+    "signature": "MatMulV3",
+    "category": "Matrix",
+    "features": {
+      "numel": 128,
+      "logical_bytes": 448,
+      "flops": 1024
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes",
+      "flops": "count"
+    },
+    "context": {
+      "run_id": "demo-16",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 16
+      },
+      "synthetic": true
+    },
+    "label_us": 10.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-16",
+    "object_id": "L16-e1",
+    "granularity": "kernel",
+    "signature": "Add",
+    "category": "Elementwise",
+    "features": {
+      "numel": 128,
+      "logical_bytes": 528,
+      "flops": 128
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes",
+      "flops": "count"
+    },
+    "context": {
+      "run_id": "demo-16",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 16
+      },
+      "synthetic": true
+    },
+    "label_us": 2.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-16",
+    "object_id": "L16-e2",
+    "granularity": "kernel",
+    "signature": "Sigmoid",
+    "category": "Elementwise",
+    "features": {
+      "numel": 128,
+      "logical_bytes": 512,
+      "flops": 128
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes",
+      "flops": "count"
+    },
+    "context": {
+      "run_id": "demo-16",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 16
+      },
+      "synthetic": true
+    },
+    "label_us": 3.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-16",
+    "object_id": "L16-e3",
+    "granularity": "kernel",
+    "signature": "Mul",
+    "category": "Elementwise",
+    "features": {
+      "numel": 128,
+      "logical_bytes": 768,
+      "flops": 128
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes",
+      "flops": "count"
+    },
+    "context": {
+      "run_id": "demo-16",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 16
+      },
+      "synthetic": true
+    },
+    "label_us": 2.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-16",
+    "object_id": "L16-e4",
+    "granularity": "kernel",
+    "signature": "MatMulV3",
+    "category": "Matrix",
+    "features": {
+      "numel": 64,
+      "logical_bytes": 448,
+      "flops": 1024
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes",
+      "flops": "count"
+    },
+    "context": {
+      "run_id": "demo-16",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 16
+      },
+      "synthetic": true
+    },
+    "label_us": 8.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-16",
+    "object_id": "L16-e5",
+    "granularity": "kernel",
+    "signature": "Cast",
+    "category": "Movement",
+    "features": {
+      "numel": 64,
+      "logical_bytes": 256
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes"
+    },
+    "context": {
+      "run_id": "demo-16",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 16
+      },
+      "synthetic": true
+    },
+    "label_us": 1.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-16",
+    "object_id": "n0",
+    "granularity": "op",
+    "signature": "MatMul",
+    "category": "Matrix",
+    "features": {
+      "numel": 128,
+      "logical_bytes": 448,
+      "flops": 1024
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes",
+      "flops": "count"
+    },
+    "context": {
+      "run_id": "demo-16",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 16
+      },
+      "synthetic": true
+    },
+    "label_us": 10.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-16",
+    "object_id": "n1",
+    "granularity": "op",
+    "signature": "Add",
+    "category": "Elementwise",
+    "features": {
+      "numel": 128,
+      "logical_bytes": 528,
+      "flops": 128
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes",
+      "flops": "count"
+    },
+    "context": {
+      "run_id": "demo-16",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 16
+      },
+      "synthetic": true
+    },
+    "label_us": 2.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-16",
+    "object_id": "n2",
+    "granularity": "op",
+    "signature": "Sigmoid",
+    "category": "Elementwise",
+    "features": {
+      "numel": 128,
+      "logical_bytes": 512,
+      "flops": 128
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes",
+      "flops": "count"
+    },
+    "context": {
+      "run_id": "demo-16",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 16
+      },
+      "synthetic": true
+    },
+    "label_us": 3.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-16",
+    "object_id": "n3",
+    "granularity": "op",
+    "signature": "Mul",
+    "category": "Elementwise",
+    "features": {
+      "numel": 128,
+      "logical_bytes": 768,
+      "flops": 128
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes",
+      "flops": "count"
+    },
+    "context": {
+      "run_id": "demo-16",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 16
+      },
+      "synthetic": true
+    },
+    "label_us": 2.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-16",
+    "object_id": "n4",
+    "granularity": "op",
+    "signature": "MatMul",
+    "category": "Matrix",
+    "features": {
+      "numel": 64,
+      "logical_bytes": 448,
+      "flops": 1024
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes",
+      "flops": "count"
+    },
+    "context": {
+      "run_id": "demo-16",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 16
+      },
+      "synthetic": true
+    },
+    "label_us": 9.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-16",
+    "object_id": "A",
+    "granularity": "stage",
+    "signature": "A",
+    "category": "Stage",
+    "features": {
+      "L": 16
+    },
+    "feature_units": {
+      "L": "count"
+    },
+    "context": {
+      "run_id": "demo-16",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 16
+      },
+      "synthetic": true
+    },
+    "label_us": 12.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-16",
+    "object_id": "B",
+    "granularity": "stage",
+    "signature": "B",
+    "category": "Stage",
+    "features": {
+      "L": 16
+    },
+    "feature_units": {
+      "L": "count"
+    },
+    "context": {
+      "run_id": "demo-16",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 16
+      },
+      "synthetic": true
+    },
+    "label_us": 14.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-24",
+    "object_id": "L24-e0",
+    "granularity": "kernel",
+    "signature": "MatMulV3",
+    "category": "Matrix",
+    "features": {
+      "numel": 192,
+      "logical_bytes": 640,
+      "flops": 1536
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes",
+      "flops": "count"
+    },
+    "context": {
+      "run_id": "demo-24",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 24
+      },
+      "synthetic": true
+    },
+    "label_us": 15.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-24",
+    "object_id": "L24-e1",
+    "granularity": "kernel",
+    "signature": "Add",
+    "category": "Elementwise",
+    "features": {
+      "numel": 192,
+      "logical_bytes": 784,
+      "flops": 192
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes",
+      "flops": "count"
+    },
+    "context": {
+      "run_id": "demo-24",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 24
+      },
+      "synthetic": true
+    },
+    "label_us": 3.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-24",
+    "object_id": "L24-e2",
+    "granularity": "kernel",
+    "signature": "Sigmoid",
+    "category": "Elementwise",
+    "features": {
+      "numel": 192,
+      "logical_bytes": 768,
+      "flops": 192
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes",
+      "flops": "count"
+    },
+    "context": {
+      "run_id": "demo-24",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 24
+      },
+      "synthetic": true
+    },
+    "label_us": 4.5,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-24",
+    "object_id": "L24-e3",
+    "granularity": "kernel",
+    "signature": "Mul",
+    "category": "Elementwise",
+    "features": {
+      "numel": 192,
+      "logical_bytes": 1152,
+      "flops": 192
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes",
+      "flops": "count"
+    },
+    "context": {
+      "run_id": "demo-24",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 24
+      },
+      "synthetic": true
+    },
+    "label_us": 3.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-24",
+    "object_id": "L24-e4",
+    "granularity": "kernel",
+    "signature": "MatMulV3",
+    "category": "Matrix",
+    "features": {
+      "numel": 96,
+      "logical_bytes": 640,
+      "flops": 1536
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes",
+      "flops": "count"
+    },
+    "context": {
+      "run_id": "demo-24",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 24
+      },
+      "synthetic": true
+    },
+    "label_us": 12.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-24",
+    "object_id": "L24-e5",
+    "granularity": "kernel",
+    "signature": "Cast",
+    "category": "Movement",
+    "features": {
+      "numel": 96,
+      "logical_bytes": 384
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes"
+    },
+    "context": {
+      "run_id": "demo-24",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 24
+      },
+      "synthetic": true
+    },
+    "label_us": 1.5,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-24",
+    "object_id": "n0",
+    "granularity": "op",
+    "signature": "MatMul",
+    "category": "Matrix",
+    "features": {
+      "numel": 192,
+      "logical_bytes": 640,
+      "flops": 1536
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes",
+      "flops": "count"
+    },
+    "context": {
+      "run_id": "demo-24",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 24
+      },
+      "synthetic": true
+    },
+    "label_us": 15.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-24",
+    "object_id": "n1",
+    "granularity": "op",
+    "signature": "Add",
+    "category": "Elementwise",
+    "features": {
+      "numel": 192,
+      "logical_bytes": 784,
+      "flops": 192
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes",
+      "flops": "count"
+    },
+    "context": {
+      "run_id": "demo-24",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 24
+      },
+      "synthetic": true
+    },
+    "label_us": 3.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-24",
+    "object_id": "n2",
+    "granularity": "op",
+    "signature": "Sigmoid",
+    "category": "Elementwise",
+    "features": {
+      "numel": 192,
+      "logical_bytes": 768,
+      "flops": 192
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes",
+      "flops": "count"
+    },
+    "context": {
+      "run_id": "demo-24",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 24
+      },
+      "synthetic": true
+    },
+    "label_us": 4.5,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-24",
+    "object_id": "n3",
+    "granularity": "op",
+    "signature": "Mul",
+    "category": "Elementwise",
+    "features": {
+      "numel": 192,
+      "logical_bytes": 1152,
+      "flops": 192
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes",
+      "flops": "count"
+    },
+    "context": {
+      "run_id": "demo-24",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 24
+      },
+      "synthetic": true
+    },
+    "label_us": 3.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-24",
+    "object_id": "n4",
+    "granularity": "op",
+    "signature": "MatMul",
+    "category": "Matrix",
+    "features": {
+      "numel": 96,
+      "logical_bytes": 640,
+      "flops": 1536
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes",
+      "flops": "count"
+    },
+    "context": {
+      "run_id": "demo-24",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 24
+      },
+      "synthetic": true
+    },
+    "label_us": 13.5,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-24",
+    "object_id": "A",
+    "granularity": "stage",
+    "signature": "A",
+    "category": "Stage",
+    "features": {
+      "L": 24
+    },
+    "feature_units": {
+      "L": "count"
+    },
+    "context": {
+      "run_id": "demo-24",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 24
+      },
+      "synthetic": true
+    },
+    "label_us": 18.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-24",
+    "object_id": "B",
+    "granularity": "stage",
+    "signature": "B",
+    "category": "Stage",
+    "features": {
+      "L": 24
+    },
+    "feature_units": {
+      "L": "count"
+    },
+    "context": {
+      "run_id": "demo-24",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 24
+      },
+      "synthetic": true
+    },
+    "label_us": 21.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-32",
+    "object_id": "L32-e0",
+    "granularity": "kernel",
+    "signature": "MatMulV3",
+    "category": "Matrix",
+    "features": {
+      "numel": 256,
+      "logical_bytes": 832,
+      "flops": 2048
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes",
+      "flops": "count"
+    },
+    "context": {
+      "run_id": "demo-32",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 32
+      },
+      "synthetic": true
+    },
+    "label_us": 20.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-32",
+    "object_id": "L32-e1",
+    "granularity": "kernel",
+    "signature": "Add",
+    "category": "Elementwise",
+    "features": {
+      "numel": 256,
+      "logical_bytes": 1040,
+      "flops": 256
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes",
+      "flops": "count"
+    },
+    "context": {
+      "run_id": "demo-32",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 32
+      },
+      "synthetic": true
+    },
+    "label_us": 4.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-32",
+    "object_id": "L32-e2",
+    "granularity": "kernel",
+    "signature": "Sigmoid",
+    "category": "Elementwise",
+    "features": {
+      "numel": 256,
+      "logical_bytes": 1024,
+      "flops": 256
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes",
+      "flops": "count"
+    },
+    "context": {
+      "run_id": "demo-32",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 32
+      },
+      "synthetic": true
+    },
+    "label_us": 6.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-32",
+    "object_id": "L32-e3",
+    "granularity": "kernel",
+    "signature": "Mul",
+    "category": "Elementwise",
+    "features": {
+      "numel": 256,
+      "logical_bytes": 1536,
+      "flops": 256
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes",
+      "flops": "count"
+    },
+    "context": {
+      "run_id": "demo-32",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 32
+      },
+      "synthetic": true
+    },
+    "label_us": 4.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-32",
+    "object_id": "L32-e4",
+    "granularity": "kernel",
+    "signature": "MatMulV3",
+    "category": "Matrix",
+    "features": {
+      "numel": 128,
+      "logical_bytes": 832,
+      "flops": 2048
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes",
+      "flops": "count"
+    },
+    "context": {
+      "run_id": "demo-32",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 32
+      },
+      "synthetic": true
+    },
+    "label_us": 16.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-32",
+    "object_id": "L32-e5",
+    "granularity": "kernel",
+    "signature": "Cast",
+    "category": "Movement",
+    "features": {
+      "numel": 128,
+      "logical_bytes": 512
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes"
+    },
+    "context": {
+      "run_id": "demo-32",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 32
+      },
+      "synthetic": true
+    },
+    "label_us": 2.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-32",
+    "object_id": "n0",
+    "granularity": "op",
+    "signature": "MatMul",
+    "category": "Matrix",
+    "features": {
+      "numel": 256,
+      "logical_bytes": 832,
+      "flops": 2048
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes",
+      "flops": "count"
+    },
+    "context": {
+      "run_id": "demo-32",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 32
+      },
+      "synthetic": true
+    },
+    "label_us": 20.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-32",
+    "object_id": "n1",
+    "granularity": "op",
+    "signature": "Add",
+    "category": "Elementwise",
+    "features": {
+      "numel": 256,
+      "logical_bytes": 1040,
+      "flops": 256
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes",
+      "flops": "count"
+    },
+    "context": {
+      "run_id": "demo-32",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 32
+      },
+      "synthetic": true
+    },
+    "label_us": 4.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-32",
+    "object_id": "n2",
+    "granularity": "op",
+    "signature": "Sigmoid",
+    "category": "Elementwise",
+    "features": {
+      "numel": 256,
+      "logical_bytes": 1024,
+      "flops": 256
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes",
+      "flops": "count"
+    },
+    "context": {
+      "run_id": "demo-32",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 32
+      },
+      "synthetic": true
+    },
+    "label_us": 6.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-32",
+    "object_id": "n3",
+    "granularity": "op",
+    "signature": "Mul",
+    "category": "Elementwise",
+    "features": {
+      "numel": 256,
+      "logical_bytes": 1536,
+      "flops": 256
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes",
+      "flops": "count"
+    },
+    "context": {
+      "run_id": "demo-32",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 32
+      },
+      "synthetic": true
+    },
+    "label_us": 4.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-32",
+    "object_id": "n4",
+    "granularity": "op",
+    "signature": "MatMul",
+    "category": "Matrix",
+    "features": {
+      "numel": 128,
+      "logical_bytes": 832,
+      "flops": 2048
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes",
+      "flops": "count"
+    },
+    "context": {
+      "run_id": "demo-32",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 32
+      },
+      "synthetic": true
+    },
+    "label_us": 18.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-32",
+    "object_id": "A",
+    "granularity": "stage",
+    "signature": "A",
+    "category": "Stage",
+    "features": {
+      "L": 32
+    },
+    "feature_units": {
+      "L": "count"
+    },
+    "context": {
+      "run_id": "demo-32",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 32
+      },
+      "synthetic": true
+    },
+    "label_us": 24.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-32",
+    "object_id": "B",
+    "granularity": "stage",
+    "signature": "B",
+    "category": "Stage",
+    "features": {
+      "L": 32
+    },
+    "feature_units": {
+      "L": "count"
+    },
+    "context": {
+      "run_id": "demo-32",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 32
+      },
+      "synthetic": true
+    },
+    "label_us": 28.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-48",
+    "object_id": "L48-e0",
+    "granularity": "kernel",
+    "signature": "MatMulV3",
+    "category": "Matrix",
+    "features": {
+      "numel": 384,
+      "logical_bytes": 1216,
+      "flops": 3072
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes",
+      "flops": "count"
+    },
+    "context": {
+      "run_id": "demo-48",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 48
+      },
+      "synthetic": true
+    },
+    "label_us": 30.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-48",
+    "object_id": "L48-e1",
+    "granularity": "kernel",
+    "signature": "Add",
+    "category": "Elementwise",
+    "features": {
+      "numel": 384,
+      "logical_bytes": 1552,
+      "flops": 384
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes",
+      "flops": "count"
+    },
+    "context": {
+      "run_id": "demo-48",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 48
+      },
+      "synthetic": true
+    },
+    "label_us": 6.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-48",
+    "object_id": "L48-e2",
+    "granularity": "kernel",
+    "signature": "Sigmoid",
+    "category": "Elementwise",
+    "features": {
+      "numel": 384,
+      "logical_bytes": 1536,
+      "flops": 384
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes",
+      "flops": "count"
+    },
+    "context": {
+      "run_id": "demo-48",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 48
+      },
+      "synthetic": true
+    },
+    "label_us": 9.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-48",
+    "object_id": "L48-e3",
+    "granularity": "kernel",
+    "signature": "Mul",
+    "category": "Elementwise",
+    "features": {
+      "numel": 384,
+      "logical_bytes": 2304,
+      "flops": 384
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes",
+      "flops": "count"
+    },
+    "context": {
+      "run_id": "demo-48",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 48
+      },
+      "synthetic": true
+    },
+    "label_us": 6.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-48",
+    "object_id": "L48-e4",
+    "granularity": "kernel",
+    "signature": "MatMulV3",
+    "category": "Matrix",
+    "features": {
+      "numel": 192,
+      "logical_bytes": 1216,
+      "flops": 3072
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes",
+      "flops": "count"
+    },
+    "context": {
+      "run_id": "demo-48",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 48
+      },
+      "synthetic": true
+    },
+    "label_us": 24.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-48",
+    "object_id": "L48-e5",
+    "granularity": "kernel",
+    "signature": "Cast",
+    "category": "Movement",
+    "features": {
+      "numel": 192,
+      "logical_bytes": 768
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes"
+    },
+    "context": {
+      "run_id": "demo-48",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 48
+      },
+      "synthetic": true
+    },
+    "label_us": 3.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-48",
+    "object_id": "n0",
+    "granularity": "op",
+    "signature": "MatMul",
+    "category": "Matrix",
+    "features": {
+      "numel": 384,
+      "logical_bytes": 1216,
+      "flops": 3072
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes",
+      "flops": "count"
+    },
+    "context": {
+      "run_id": "demo-48",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 48
+      },
+      "synthetic": true
+    },
+    "label_us": 30.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-48",
+    "object_id": "n1",
+    "granularity": "op",
+    "signature": "Add",
+    "category": "Elementwise",
+    "features": {
+      "numel": 384,
+      "logical_bytes": 1552,
+      "flops": 384
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes",
+      "flops": "count"
+    },
+    "context": {
+      "run_id": "demo-48",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 48
+      },
+      "synthetic": true
+    },
+    "label_us": 6.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-48",
+    "object_id": "n2",
+    "granularity": "op",
+    "signature": "Sigmoid",
+    "category": "Elementwise",
+    "features": {
+      "numel": 384,
+      "logical_bytes": 1536,
+      "flops": 384
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes",
+      "flops": "count"
+    },
+    "context": {
+      "run_id": "demo-48",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 48
+      },
+      "synthetic": true
+    },
+    "label_us": 9.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-48",
+    "object_id": "n3",
+    "granularity": "op",
+    "signature": "Mul",
+    "category": "Elementwise",
+    "features": {
+      "numel": 384,
+      "logical_bytes": 2304,
+      "flops": 384
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes",
+      "flops": "count"
+    },
+    "context": {
+      "run_id": "demo-48",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 48
+      },
+      "synthetic": true
+    },
+    "label_us": 6.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-48",
+    "object_id": "n4",
+    "granularity": "op",
+    "signature": "MatMul",
+    "category": "Matrix",
+    "features": {
+      "numel": 192,
+      "logical_bytes": 1216,
+      "flops": 3072
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes",
+      "flops": "count"
+    },
+    "context": {
+      "run_id": "demo-48",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 48
+      },
+      "synthetic": true
+    },
+    "label_us": 27.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-48",
+    "object_id": "A",
+    "granularity": "stage",
+    "signature": "A",
+    "category": "Stage",
+    "features": {
+      "L": 48
+    },
+    "feature_units": {
+      "L": "count"
+    },
+    "context": {
+      "run_id": "demo-48",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 48
+      },
+      "synthetic": true
+    },
+    "label_us": 36.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-48",
+    "object_id": "B",
+    "granularity": "stage",
+    "signature": "B",
+    "category": "Stage",
+    "features": {
+      "L": 48
+    },
+    "feature_units": {
+      "L": "count"
+    },
+    "context": {
+      "run_id": "demo-48",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 48
+      },
+      "synthetic": true
+    },
+    "label_us": 42.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-64",
+    "object_id": "L64-e0",
+    "granularity": "kernel",
+    "signature": "MatMulV3",
+    "category": "Matrix",
+    "features": {
+      "numel": 512,
+      "logical_bytes": 1600,
+      "flops": 4096
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes",
+      "flops": "count"
+    },
+    "context": {
+      "run_id": "demo-64",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 64
+      },
+      "synthetic": true
+    },
+    "label_us": 40.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-64",
+    "object_id": "L64-e1",
+    "granularity": "kernel",
+    "signature": "Add",
+    "category": "Elementwise",
+    "features": {
+      "numel": 512,
+      "logical_bytes": 2064,
+      "flops": 512
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes",
+      "flops": "count"
+    },
+    "context": {
+      "run_id": "demo-64",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 64
+      },
+      "synthetic": true
+    },
+    "label_us": 8.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-64",
+    "object_id": "L64-e2",
+    "granularity": "kernel",
+    "signature": "Sigmoid",
+    "category": "Elementwise",
+    "features": {
+      "numel": 512,
+      "logical_bytes": 2048,
+      "flops": 512
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes",
+      "flops": "count"
+    },
+    "context": {
+      "run_id": "demo-64",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 64
+      },
+      "synthetic": true
+    },
+    "label_us": 12.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-64",
+    "object_id": "L64-e3",
+    "granularity": "kernel",
+    "signature": "Mul",
+    "category": "Elementwise",
+    "features": {
+      "numel": 512,
+      "logical_bytes": 3072,
+      "flops": 512
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes",
+      "flops": "count"
+    },
+    "context": {
+      "run_id": "demo-64",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 64
+      },
+      "synthetic": true
+    },
+    "label_us": 8.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-64",
+    "object_id": "L64-e4",
+    "granularity": "kernel",
+    "signature": "MatMulV3",
+    "category": "Matrix",
+    "features": {
+      "numel": 256,
+      "logical_bytes": 1600,
+      "flops": 4096
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes",
+      "flops": "count"
+    },
+    "context": {
+      "run_id": "demo-64",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 64
+      },
+      "synthetic": true
+    },
+    "label_us": 32.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-64",
+    "object_id": "L64-e5",
+    "granularity": "kernel",
+    "signature": "Cast",
+    "category": "Movement",
+    "features": {
+      "numel": 256,
+      "logical_bytes": 1024
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes"
+    },
+    "context": {
+      "run_id": "demo-64",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 64
+      },
+      "synthetic": true
+    },
+    "label_us": 4.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-64",
+    "object_id": "n0",
+    "granularity": "op",
+    "signature": "MatMul",
+    "category": "Matrix",
+    "features": {
+      "numel": 512,
+      "logical_bytes": 1600,
+      "flops": 4096
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes",
+      "flops": "count"
+    },
+    "context": {
+      "run_id": "demo-64",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 64
+      },
+      "synthetic": true
+    },
+    "label_us": 40.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-64",
+    "object_id": "n1",
+    "granularity": "op",
+    "signature": "Add",
+    "category": "Elementwise",
+    "features": {
+      "numel": 512,
+      "logical_bytes": 2064,
+      "flops": 512
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes",
+      "flops": "count"
+    },
+    "context": {
+      "run_id": "demo-64",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 64
+      },
+      "synthetic": true
+    },
+    "label_us": 8.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-64",
+    "object_id": "n2",
+    "granularity": "op",
+    "signature": "Sigmoid",
+    "category": "Elementwise",
+    "features": {
+      "numel": 512,
+      "logical_bytes": 2048,
+      "flops": 512
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes",
+      "flops": "count"
+    },
+    "context": {
+      "run_id": "demo-64",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 64
+      },
+      "synthetic": true
+    },
+    "label_us": 12.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-64",
+    "object_id": "n3",
+    "granularity": "op",
+    "signature": "Mul",
+    "category": "Elementwise",
+    "features": {
+      "numel": 512,
+      "logical_bytes": 3072,
+      "flops": 512
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes",
+      "flops": "count"
+    },
+    "context": {
+      "run_id": "demo-64",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 64
+      },
+      "synthetic": true
+    },
+    "label_us": 8.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-64",
+    "object_id": "n4",
+    "granularity": "op",
+    "signature": "MatMul",
+    "category": "Matrix",
+    "features": {
+      "numel": 256,
+      "logical_bytes": 1600,
+      "flops": 4096
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes",
+      "flops": "count"
+    },
+    "context": {
+      "run_id": "demo-64",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 64
+      },
+      "synthetic": true
+    },
+    "label_us": 36.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-64",
+    "object_id": "A",
+    "granularity": "stage",
+    "signature": "A",
+    "category": "Stage",
+    "features": {
+      "L": 64
+    },
+    "feature_units": {
+      "L": "count"
+    },
+    "context": {
+      "run_id": "demo-64",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 64
+      },
+      "synthetic": true
+    },
+    "label_us": 48.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-64",
+    "object_id": "B",
+    "granularity": "stage",
+    "signature": "B",
+    "category": "Stage",
+    "features": {
+      "L": 64
+    },
+    "feature_units": {
+      "L": "count"
+    },
+    "context": {
+      "run_id": "demo-64",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 64
+      },
+      "synthetic": true
+    },
+    "label_us": 56.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-96",
+    "object_id": "L96-e0",
+    "granularity": "kernel",
+    "signature": "MatMulV3",
+    "category": "Matrix",
+    "features": {
+      "numel": 768,
+      "logical_bytes": 2368,
+      "flops": 6144
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes",
+      "flops": "count"
+    },
+    "context": {
+      "run_id": "demo-96",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 96
+      },
+      "synthetic": true
+    },
+    "label_us": 60.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-96",
+    "object_id": "L96-e1",
+    "granularity": "kernel",
+    "signature": "Add",
+    "category": "Elementwise",
+    "features": {
+      "numel": 768,
+      "logical_bytes": 3088,
+      "flops": 768
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes",
+      "flops": "count"
+    },
+    "context": {
+      "run_id": "demo-96",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 96
+      },
+      "synthetic": true
+    },
+    "label_us": 12.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-96",
+    "object_id": "L96-e2",
+    "granularity": "kernel",
+    "signature": "Sigmoid",
+    "category": "Elementwise",
+    "features": {
+      "numel": 768,
+      "logical_bytes": 3072,
+      "flops": 768
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes",
+      "flops": "count"
+    },
+    "context": {
+      "run_id": "demo-96",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 96
+      },
+      "synthetic": true
+    },
+    "label_us": 18.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-96",
+    "object_id": "L96-e3",
+    "granularity": "kernel",
+    "signature": "Mul",
+    "category": "Elementwise",
+    "features": {
+      "numel": 768,
+      "logical_bytes": 4608,
+      "flops": 768
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes",
+      "flops": "count"
+    },
+    "context": {
+      "run_id": "demo-96",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 96
+      },
+      "synthetic": true
+    },
+    "label_us": 12.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-96",
+    "object_id": "L96-e4",
+    "granularity": "kernel",
+    "signature": "MatMulV3",
+    "category": "Matrix",
+    "features": {
+      "numel": 384,
+      "logical_bytes": 2368,
+      "flops": 6144
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes",
+      "flops": "count"
+    },
+    "context": {
+      "run_id": "demo-96",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 96
+      },
+      "synthetic": true
+    },
+    "label_us": 48.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-96",
+    "object_id": "L96-e5",
+    "granularity": "kernel",
+    "signature": "Cast",
+    "category": "Movement",
+    "features": {
+      "numel": 384,
+      "logical_bytes": 1536
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes"
+    },
+    "context": {
+      "run_id": "demo-96",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 96
+      },
+      "synthetic": true
+    },
+    "label_us": 6.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-96",
+    "object_id": "n0",
+    "granularity": "op",
+    "signature": "MatMul",
+    "category": "Matrix",
+    "features": {
+      "numel": 768,
+      "logical_bytes": 2368,
+      "flops": 6144
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes",
+      "flops": "count"
+    },
+    "context": {
+      "run_id": "demo-96",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 96
+      },
+      "synthetic": true
+    },
+    "label_us": 60.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-96",
+    "object_id": "n1",
+    "granularity": "op",
+    "signature": "Add",
+    "category": "Elementwise",
+    "features": {
+      "numel": 768,
+      "logical_bytes": 3088,
+      "flops": 768
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes",
+      "flops": "count"
+    },
+    "context": {
+      "run_id": "demo-96",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 96
+      },
+      "synthetic": true
+    },
+    "label_us": 12.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-96",
+    "object_id": "n2",
+    "granularity": "op",
+    "signature": "Sigmoid",
+    "category": "Elementwise",
+    "features": {
+      "numel": 768,
+      "logical_bytes": 3072,
+      "flops": 768
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes",
+      "flops": "count"
+    },
+    "context": {
+      "run_id": "demo-96",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 96
+      },
+      "synthetic": true
+    },
+    "label_us": 18.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-96",
+    "object_id": "n3",
+    "granularity": "op",
+    "signature": "Mul",
+    "category": "Elementwise",
+    "features": {
+      "numel": 768,
+      "logical_bytes": 4608,
+      "flops": 768
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes",
+      "flops": "count"
+    },
+    "context": {
+      "run_id": "demo-96",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 96
+      },
+      "synthetic": true
+    },
+    "label_us": 12.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-96",
+    "object_id": "n4",
+    "granularity": "op",
+    "signature": "MatMul",
+    "category": "Matrix",
+    "features": {
+      "numel": 384,
+      "logical_bytes": 2368,
+      "flops": 6144
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes",
+      "flops": "count"
+    },
+    "context": {
+      "run_id": "demo-96",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 96
+      },
+      "synthetic": true
+    },
+    "label_us": 54.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-96",
+    "object_id": "A",
+    "granularity": "stage",
+    "signature": "A",
+    "category": "Stage",
+    "features": {
+      "L": 96
+    },
+    "feature_units": {
+      "L": "count"
+    },
+    "context": {
+      "run_id": "demo-96",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 96
+      },
+      "synthetic": true
+    },
+    "label_us": 72.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-96",
+    "object_id": "B",
+    "granularity": "stage",
+    "signature": "B",
+    "category": "Stage",
+    "features": {
+      "L": 96
+    },
+    "feature_units": {
+      "L": "count"
+    },
+    "context": {
+      "run_id": "demo-96",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 96
+      },
+      "synthetic": true
+    },
+    "label_us": 84.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-128",
+    "object_id": "L128-e0",
+    "granularity": "kernel",
+    "signature": "MatMulV3",
+    "category": "Matrix",
+    "features": {
+      "numel": 1024,
+      "logical_bytes": 3136,
+      "flops": 8192
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes",
+      "flops": "count"
+    },
+    "context": {
+      "run_id": "demo-128",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 128
+      },
+      "synthetic": true
+    },
+    "label_us": 80.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-128",
+    "object_id": "L128-e1",
+    "granularity": "kernel",
+    "signature": "Add",
+    "category": "Elementwise",
+    "features": {
+      "numel": 1024,
+      "logical_bytes": 4112,
+      "flops": 1024
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes",
+      "flops": "count"
+    },
+    "context": {
+      "run_id": "demo-128",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 128
+      },
+      "synthetic": true
+    },
+    "label_us": 16.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-128",
+    "object_id": "L128-e2",
+    "granularity": "kernel",
+    "signature": "Sigmoid",
+    "category": "Elementwise",
+    "features": {
+      "numel": 1024,
+      "logical_bytes": 4096,
+      "flops": 1024
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes",
+      "flops": "count"
+    },
+    "context": {
+      "run_id": "demo-128",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 128
+      },
+      "synthetic": true
+    },
+    "label_us": 24.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-128",
+    "object_id": "L128-e3",
+    "granularity": "kernel",
+    "signature": "Mul",
+    "category": "Elementwise",
+    "features": {
+      "numel": 1024,
+      "logical_bytes": 6144,
+      "flops": 1024
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes",
+      "flops": "count"
+    },
+    "context": {
+      "run_id": "demo-128",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 128
+      },
+      "synthetic": true
+    },
+    "label_us": 16.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-128",
+    "object_id": "L128-e4",
+    "granularity": "kernel",
+    "signature": "MatMulV3",
+    "category": "Matrix",
+    "features": {
+      "numel": 512,
+      "logical_bytes": 3136,
+      "flops": 8192
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes",
+      "flops": "count"
+    },
+    "context": {
+      "run_id": "demo-128",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 128
+      },
+      "synthetic": true
+    },
+    "label_us": 64.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-128",
+    "object_id": "L128-e5",
+    "granularity": "kernel",
+    "signature": "Cast",
+    "category": "Movement",
+    "features": {
+      "numel": 512,
+      "logical_bytes": 2048
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes"
+    },
+    "context": {
+      "run_id": "demo-128",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 128
+      },
+      "synthetic": true
+    },
+    "label_us": 8.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-128",
+    "object_id": "n0",
+    "granularity": "op",
+    "signature": "MatMul",
+    "category": "Matrix",
+    "features": {
+      "numel": 1024,
+      "logical_bytes": 3136,
+      "flops": 8192
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes",
+      "flops": "count"
+    },
+    "context": {
+      "run_id": "demo-128",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 128
+      },
+      "synthetic": true
+    },
+    "label_us": 80.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-128",
+    "object_id": "n1",
+    "granularity": "op",
+    "signature": "Add",
+    "category": "Elementwise",
+    "features": {
+      "numel": 1024,
+      "logical_bytes": 4112,
+      "flops": 1024
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes",
+      "flops": "count"
+    },
+    "context": {
+      "run_id": "demo-128",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 128
+      },
+      "synthetic": true
+    },
+    "label_us": 16.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-128",
+    "object_id": "n2",
+    "granularity": "op",
+    "signature": "Sigmoid",
+    "category": "Elementwise",
+    "features": {
+      "numel": 1024,
+      "logical_bytes": 4096,
+      "flops": 1024
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes",
+      "flops": "count"
+    },
+    "context": {
+      "run_id": "demo-128",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 128
+      },
+      "synthetic": true
+    },
+    "label_us": 24.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-128",
+    "object_id": "n3",
+    "granularity": "op",
+    "signature": "Mul",
+    "category": "Elementwise",
+    "features": {
+      "numel": 1024,
+      "logical_bytes": 6144,
+      "flops": 1024
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes",
+      "flops": "count"
+    },
+    "context": {
+      "run_id": "demo-128",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 128
+      },
+      "synthetic": true
+    },
+    "label_us": 16.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-128",
+    "object_id": "n4",
+    "granularity": "op",
+    "signature": "MatMul",
+    "category": "Matrix",
+    "features": {
+      "numel": 512,
+      "logical_bytes": 3136,
+      "flops": 8192
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes",
+      "flops": "count"
+    },
+    "context": {
+      "run_id": "demo-128",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 128
+      },
+      "synthetic": true
+    },
+    "label_us": 72.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-128",
+    "object_id": "A",
+    "granularity": "stage",
+    "signature": "A",
+    "category": "Stage",
+    "features": {
+      "L": 128
+    },
+    "feature_units": {
+      "L": "count"
+    },
+    "context": {
+      "run_id": "demo-128",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 128
+      },
+      "synthetic": true
+    },
+    "label_us": 96.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-128",
+    "object_id": "B",
+    "granularity": "stage",
+    "signature": "B",
+    "category": "Stage",
+    "features": {
+      "L": 128
+    },
+    "feature_units": {
+      "L": "count"
+    },
+    "context": {
+      "run_id": "demo-128",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 128
+      },
+      "synthetic": true
+    },
+    "label_us": 112.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-160",
+    "object_id": "L160-e0",
+    "granularity": "kernel",
+    "signature": "MatMulV3",
+    "category": "Matrix",
+    "features": {
+      "numel": 1280,
+      "logical_bytes": 3904,
+      "flops": 10240
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes",
+      "flops": "count"
+    },
+    "context": {
+      "run_id": "demo-160",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 160
+      },
+      "synthetic": true
+    },
+    "label_us": 100.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-160",
+    "object_id": "L160-e1",
+    "granularity": "kernel",
+    "signature": "Add",
+    "category": "Elementwise",
+    "features": {
+      "numel": 1280,
+      "logical_bytes": 5136,
+      "flops": 1280
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes",
+      "flops": "count"
+    },
+    "context": {
+      "run_id": "demo-160",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 160
+      },
+      "synthetic": true
+    },
+    "label_us": 20.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-160",
+    "object_id": "L160-e2",
+    "granularity": "kernel",
+    "signature": "Sigmoid",
+    "category": "Elementwise",
+    "features": {
+      "numel": 1280,
+      "logical_bytes": 5120,
+      "flops": 1280
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes",
+      "flops": "count"
+    },
+    "context": {
+      "run_id": "demo-160",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 160
+      },
+      "synthetic": true
+    },
+    "label_us": 30.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-160",
+    "object_id": "L160-e3",
+    "granularity": "kernel",
+    "signature": "Mul",
+    "category": "Elementwise",
+    "features": {
+      "numel": 1280,
+      "logical_bytes": 7680,
+      "flops": 1280
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes",
+      "flops": "count"
+    },
+    "context": {
+      "run_id": "demo-160",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 160
+      },
+      "synthetic": true
+    },
+    "label_us": 20.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-160",
+    "object_id": "L160-e4",
+    "granularity": "kernel",
+    "signature": "MatMulV3",
+    "category": "Matrix",
+    "features": {
+      "numel": 640,
+      "logical_bytes": 3904,
+      "flops": 10240
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes",
+      "flops": "count"
+    },
+    "context": {
+      "run_id": "demo-160",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 160
+      },
+      "synthetic": true
+    },
+    "label_us": 80.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-160",
+    "object_id": "L160-e5",
+    "granularity": "kernel",
+    "signature": "Cast",
+    "category": "Movement",
+    "features": {
+      "numel": 640,
+      "logical_bytes": 2560
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes"
+    },
+    "context": {
+      "run_id": "demo-160",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 160
+      },
+      "synthetic": true
+    },
+    "label_us": 10.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-160",
+    "object_id": "n0",
+    "granularity": "op",
+    "signature": "MatMul",
+    "category": "Matrix",
+    "features": {
+      "numel": 1280,
+      "logical_bytes": 3904,
+      "flops": 10240
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes",
+      "flops": "count"
+    },
+    "context": {
+      "run_id": "demo-160",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 160
+      },
+      "synthetic": true
+    },
+    "label_us": 100.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-160",
+    "object_id": "n1",
+    "granularity": "op",
+    "signature": "Add",
+    "category": "Elementwise",
+    "features": {
+      "numel": 1280,
+      "logical_bytes": 5136,
+      "flops": 1280
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes",
+      "flops": "count"
+    },
+    "context": {
+      "run_id": "demo-160",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 160
+      },
+      "synthetic": true
+    },
+    "label_us": 20.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-160",
+    "object_id": "n2",
+    "granularity": "op",
+    "signature": "Sigmoid",
+    "category": "Elementwise",
+    "features": {
+      "numel": 1280,
+      "logical_bytes": 5120,
+      "flops": 1280
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes",
+      "flops": "count"
+    },
+    "context": {
+      "run_id": "demo-160",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 160
+      },
+      "synthetic": true
+    },
+    "label_us": 30.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-160",
+    "object_id": "n3",
+    "granularity": "op",
+    "signature": "Mul",
+    "category": "Elementwise",
+    "features": {
+      "numel": 1280,
+      "logical_bytes": 7680,
+      "flops": 1280
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes",
+      "flops": "count"
+    },
+    "context": {
+      "run_id": "demo-160",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 160
+      },
+      "synthetic": true
+    },
+    "label_us": 20.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-160",
+    "object_id": "n4",
+    "granularity": "op",
+    "signature": "MatMul",
+    "category": "Matrix",
+    "features": {
+      "numel": 640,
+      "logical_bytes": 3904,
+      "flops": 10240
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes",
+      "flops": "count"
+    },
+    "context": {
+      "run_id": "demo-160",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 160
+      },
+      "synthetic": true
+    },
+    "label_us": 90.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-160",
+    "object_id": "A",
+    "granularity": "stage",
+    "signature": "A",
+    "category": "Stage",
+    "features": {
+      "L": 160
+    },
+    "feature_units": {
+      "L": "count"
+    },
+    "context": {
+      "run_id": "demo-160",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 160
+      },
+      "synthetic": true
+    },
+    "label_us": 120.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-160",
+    "object_id": "B",
+    "granularity": "stage",
+    "signature": "B",
+    "category": "Stage",
+    "features": {
+      "L": 160
+    },
+    "feature_units": {
+      "L": "count"
+    },
+    "context": {
+      "run_id": "demo-160",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 160
+      },
+      "synthetic": true
+    },
+    "label_us": 140.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-192",
+    "object_id": "L192-e0",
+    "granularity": "kernel",
+    "signature": "MatMulV3",
+    "category": "Matrix",
+    "features": {
+      "numel": 1536,
+      "logical_bytes": 4672,
+      "flops": 12288
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes",
+      "flops": "count"
+    },
+    "context": {
+      "run_id": "demo-192",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 192
+      },
+      "synthetic": true
+    },
+    "label_us": 120.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-192",
+    "object_id": "L192-e1",
+    "granularity": "kernel",
+    "signature": "Add",
+    "category": "Elementwise",
+    "features": {
+      "numel": 1536,
+      "logical_bytes": 6160,
+      "flops": 1536
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes",
+      "flops": "count"
+    },
+    "context": {
+      "run_id": "demo-192",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 192
+      },
+      "synthetic": true
+    },
+    "label_us": 24.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-192",
+    "object_id": "L192-e2",
+    "granularity": "kernel",
+    "signature": "Sigmoid",
+    "category": "Elementwise",
+    "features": {
+      "numel": 1536,
+      "logical_bytes": 6144,
+      "flops": 1536
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes",
+      "flops": "count"
+    },
+    "context": {
+      "run_id": "demo-192",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 192
+      },
+      "synthetic": true
+    },
+    "label_us": 36.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-192",
+    "object_id": "L192-e3",
+    "granularity": "kernel",
+    "signature": "Mul",
+    "category": "Elementwise",
+    "features": {
+      "numel": 1536,
+      "logical_bytes": 9216,
+      "flops": 1536
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes",
+      "flops": "count"
+    },
+    "context": {
+      "run_id": "demo-192",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 192
+      },
+      "synthetic": true
+    },
+    "label_us": 24.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-192",
+    "object_id": "L192-e4",
+    "granularity": "kernel",
+    "signature": "MatMulV3",
+    "category": "Matrix",
+    "features": {
+      "numel": 768,
+      "logical_bytes": 4672,
+      "flops": 12288
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes",
+      "flops": "count"
+    },
+    "context": {
+      "run_id": "demo-192",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 192
+      },
+      "synthetic": true
+    },
+    "label_us": 96.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-192",
+    "object_id": "L192-e5",
+    "granularity": "kernel",
+    "signature": "Cast",
+    "category": "Movement",
+    "features": {
+      "numel": 768,
+      "logical_bytes": 3072
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes"
+    },
+    "context": {
+      "run_id": "demo-192",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 192
+      },
+      "synthetic": true
+    },
+    "label_us": 12.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-192",
+    "object_id": "n0",
+    "granularity": "op",
+    "signature": "MatMul",
+    "category": "Matrix",
+    "features": {
+      "numel": 1536,
+      "logical_bytes": 4672,
+      "flops": 12288
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes",
+      "flops": "count"
+    },
+    "context": {
+      "run_id": "demo-192",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 192
+      },
+      "synthetic": true
+    },
+    "label_us": 120.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-192",
+    "object_id": "n1",
+    "granularity": "op",
+    "signature": "Add",
+    "category": "Elementwise",
+    "features": {
+      "numel": 1536,
+      "logical_bytes": 6160,
+      "flops": 1536
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes",
+      "flops": "count"
+    },
+    "context": {
+      "run_id": "demo-192",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 192
+      },
+      "synthetic": true
+    },
+    "label_us": 24.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-192",
+    "object_id": "n2",
+    "granularity": "op",
+    "signature": "Sigmoid",
+    "category": "Elementwise",
+    "features": {
+      "numel": 1536,
+      "logical_bytes": 6144,
+      "flops": 1536
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes",
+      "flops": "count"
+    },
+    "context": {
+      "run_id": "demo-192",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 192
+      },
+      "synthetic": true
+    },
+    "label_us": 36.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-192",
+    "object_id": "n3",
+    "granularity": "op",
+    "signature": "Mul",
+    "category": "Elementwise",
+    "features": {
+      "numel": 1536,
+      "logical_bytes": 9216,
+      "flops": 1536
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes",
+      "flops": "count"
+    },
+    "context": {
+      "run_id": "demo-192",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 192
+      },
+      "synthetic": true
+    },
+    "label_us": 24.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-192",
+    "object_id": "n4",
+    "granularity": "op",
+    "signature": "MatMul",
+    "category": "Matrix",
+    "features": {
+      "numel": 768,
+      "logical_bytes": 4672,
+      "flops": 12288
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes",
+      "flops": "count"
+    },
+    "context": {
+      "run_id": "demo-192",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 192
+      },
+      "synthetic": true
+    },
+    "label_us": 108.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-192",
+    "object_id": "A",
+    "granularity": "stage",
+    "signature": "A",
+    "category": "Stage",
+    "features": {
+      "L": 192
+    },
+    "feature_units": {
+      "L": "count"
+    },
+    "context": {
+      "run_id": "demo-192",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 192
+      },
+      "synthetic": true
+    },
+    "label_us": 144.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-192",
+    "object_id": "B",
+    "granularity": "stage",
+    "signature": "B",
+    "category": "Stage",
+    "features": {
+      "L": 192
+    },
+    "feature_units": {
+      "L": "count"
+    },
+    "context": {
+      "run_id": "demo-192",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 192
+      },
+      "synthetic": true
+    },
+    "label_us": 168.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-224",
+    "object_id": "L224-e0",
+    "granularity": "kernel",
+    "signature": "MatMulV3",
+    "category": "Matrix",
+    "features": {
+      "numel": 1792,
+      "logical_bytes": 5440,
+      "flops": 14336
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes",
+      "flops": "count"
+    },
+    "context": {
+      "run_id": "demo-224",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 224
+      },
+      "synthetic": true
+    },
+    "label_us": 140.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-224",
+    "object_id": "L224-e1",
+    "granularity": "kernel",
+    "signature": "Add",
+    "category": "Elementwise",
+    "features": {
+      "numel": 1792,
+      "logical_bytes": 7184,
+      "flops": 1792
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes",
+      "flops": "count"
+    },
+    "context": {
+      "run_id": "demo-224",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 224
+      },
+      "synthetic": true
+    },
+    "label_us": 28.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-224",
+    "object_id": "L224-e2",
+    "granularity": "kernel",
+    "signature": "Sigmoid",
+    "category": "Elementwise",
+    "features": {
+      "numel": 1792,
+      "logical_bytes": 7168,
+      "flops": 1792
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes",
+      "flops": "count"
+    },
+    "context": {
+      "run_id": "demo-224",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 224
+      },
+      "synthetic": true
+    },
+    "label_us": 42.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-224",
+    "object_id": "L224-e3",
+    "granularity": "kernel",
+    "signature": "Mul",
+    "category": "Elementwise",
+    "features": {
+      "numel": 1792,
+      "logical_bytes": 10752,
+      "flops": 1792
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes",
+      "flops": "count"
+    },
+    "context": {
+      "run_id": "demo-224",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 224
+      },
+      "synthetic": true
+    },
+    "label_us": 28.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-224",
+    "object_id": "L224-e4",
+    "granularity": "kernel",
+    "signature": "MatMulV3",
+    "category": "Matrix",
+    "features": {
+      "numel": 896,
+      "logical_bytes": 5440,
+      "flops": 14336
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes",
+      "flops": "count"
+    },
+    "context": {
+      "run_id": "demo-224",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 224
+      },
+      "synthetic": true
+    },
+    "label_us": 112.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-224",
+    "object_id": "L224-e5",
+    "granularity": "kernel",
+    "signature": "Cast",
+    "category": "Movement",
+    "features": {
+      "numel": 896,
+      "logical_bytes": 3584
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes"
+    },
+    "context": {
+      "run_id": "demo-224",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 224
+      },
+      "synthetic": true
+    },
+    "label_us": 14.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-224",
+    "object_id": "n0",
+    "granularity": "op",
+    "signature": "MatMul",
+    "category": "Matrix",
+    "features": {
+      "numel": 1792,
+      "logical_bytes": 5440,
+      "flops": 14336
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes",
+      "flops": "count"
+    },
+    "context": {
+      "run_id": "demo-224",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 224
+      },
+      "synthetic": true
+    },
+    "label_us": 140.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-224",
+    "object_id": "n1",
+    "granularity": "op",
+    "signature": "Add",
+    "category": "Elementwise",
+    "features": {
+      "numel": 1792,
+      "logical_bytes": 7184,
+      "flops": 1792
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes",
+      "flops": "count"
+    },
+    "context": {
+      "run_id": "demo-224",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 224
+      },
+      "synthetic": true
+    },
+    "label_us": 28.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-224",
+    "object_id": "n2",
+    "granularity": "op",
+    "signature": "Sigmoid",
+    "category": "Elementwise",
+    "features": {
+      "numel": 1792,
+      "logical_bytes": 7168,
+      "flops": 1792
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes",
+      "flops": "count"
+    },
+    "context": {
+      "run_id": "demo-224",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 224
+      },
+      "synthetic": true
+    },
+    "label_us": 42.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-224",
+    "object_id": "n3",
+    "granularity": "op",
+    "signature": "Mul",
+    "category": "Elementwise",
+    "features": {
+      "numel": 1792,
+      "logical_bytes": 10752,
+      "flops": 1792
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes",
+      "flops": "count"
+    },
+    "context": {
+      "run_id": "demo-224",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 224
+      },
+      "synthetic": true
+    },
+    "label_us": 28.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-224",
+    "object_id": "n4",
+    "granularity": "op",
+    "signature": "MatMul",
+    "category": "Matrix",
+    "features": {
+      "numel": 896,
+      "logical_bytes": 5440,
+      "flops": 14336
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes",
+      "flops": "count"
+    },
+    "context": {
+      "run_id": "demo-224",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 224
+      },
+      "synthetic": true
+    },
+    "label_us": 126.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-224",
+    "object_id": "A",
+    "granularity": "stage",
+    "signature": "A",
+    "category": "Stage",
+    "features": {
+      "L": 224
+    },
+    "feature_units": {
+      "L": "count"
+    },
+    "context": {
+      "run_id": "demo-224",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 224
+      },
+      "synthetic": true
+    },
+    "label_us": 168.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-224",
+    "object_id": "B",
+    "granularity": "stage",
+    "signature": "B",
+    "category": "Stage",
+    "features": {
+      "L": 224
+    },
+    "feature_units": {
+      "L": "count"
+    },
+    "context": {
+      "run_id": "demo-224",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 224
+      },
+      "synthetic": true
+    },
+    "label_us": 196.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-256",
+    "object_id": "L256-e0",
+    "granularity": "kernel",
+    "signature": "MatMulV3",
+    "category": "Matrix",
+    "features": {
+      "numel": 2048,
+      "logical_bytes": 6208,
+      "flops": 16384
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes",
+      "flops": "count"
+    },
+    "context": {
+      "run_id": "demo-256",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 256
+      },
+      "synthetic": true
+    },
+    "label_us": 160.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-256",
+    "object_id": "L256-e1",
+    "granularity": "kernel",
+    "signature": "Add",
+    "category": "Elementwise",
+    "features": {
+      "numel": 2048,
+      "logical_bytes": 8208,
+      "flops": 2048
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes",
+      "flops": "count"
+    },
+    "context": {
+      "run_id": "demo-256",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 256
+      },
+      "synthetic": true
+    },
+    "label_us": 32.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-256",
+    "object_id": "L256-e2",
+    "granularity": "kernel",
+    "signature": "Sigmoid",
+    "category": "Elementwise",
+    "features": {
+      "numel": 2048,
+      "logical_bytes": 8192,
+      "flops": 2048
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes",
+      "flops": "count"
+    },
+    "context": {
+      "run_id": "demo-256",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 256
+      },
+      "synthetic": true
+    },
+    "label_us": 48.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-256",
+    "object_id": "L256-e3",
+    "granularity": "kernel",
+    "signature": "Mul",
+    "category": "Elementwise",
+    "features": {
+      "numel": 2048,
+      "logical_bytes": 12288,
+      "flops": 2048
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes",
+      "flops": "count"
+    },
+    "context": {
+      "run_id": "demo-256",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 256
+      },
+      "synthetic": true
+    },
+    "label_us": 32.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-256",
+    "object_id": "L256-e4",
+    "granularity": "kernel",
+    "signature": "MatMulV3",
+    "category": "Matrix",
+    "features": {
+      "numel": 1024,
+      "logical_bytes": 6208,
+      "flops": 16384
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes",
+      "flops": "count"
+    },
+    "context": {
+      "run_id": "demo-256",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 256
+      },
+      "synthetic": true
+    },
+    "label_us": 128.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-256",
+    "object_id": "L256-e5",
+    "granularity": "kernel",
+    "signature": "Cast",
+    "category": "Movement",
+    "features": {
+      "numel": 1024,
+      "logical_bytes": 4096
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes"
+    },
+    "context": {
+      "run_id": "demo-256",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 256
+      },
+      "synthetic": true
+    },
+    "label_us": 16.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-256",
+    "object_id": "n0",
+    "granularity": "op",
+    "signature": "MatMul",
+    "category": "Matrix",
+    "features": {
+      "numel": 2048,
+      "logical_bytes": 6208,
+      "flops": 16384
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes",
+      "flops": "count"
+    },
+    "context": {
+      "run_id": "demo-256",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 256
+      },
+      "synthetic": true
+    },
+    "label_us": 160.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-256",
+    "object_id": "n1",
+    "granularity": "op",
+    "signature": "Add",
+    "category": "Elementwise",
+    "features": {
+      "numel": 2048,
+      "logical_bytes": 8208,
+      "flops": 2048
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes",
+      "flops": "count"
+    },
+    "context": {
+      "run_id": "demo-256",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 256
+      },
+      "synthetic": true
+    },
+    "label_us": 32.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-256",
+    "object_id": "n2",
+    "granularity": "op",
+    "signature": "Sigmoid",
+    "category": "Elementwise",
+    "features": {
+      "numel": 2048,
+      "logical_bytes": 8192,
+      "flops": 2048
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes",
+      "flops": "count"
+    },
+    "context": {
+      "run_id": "demo-256",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 256
+      },
+      "synthetic": true
+    },
+    "label_us": 48.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-256",
+    "object_id": "n3",
+    "granularity": "op",
+    "signature": "Mul",
+    "category": "Elementwise",
+    "features": {
+      "numel": 2048,
+      "logical_bytes": 12288,
+      "flops": 2048
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes",
+      "flops": "count"
+    },
+    "context": {
+      "run_id": "demo-256",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 256
+      },
+      "synthetic": true
+    },
+    "label_us": 32.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-256",
+    "object_id": "n4",
+    "granularity": "op",
+    "signature": "MatMul",
+    "category": "Matrix",
+    "features": {
+      "numel": 1024,
+      "logical_bytes": 6208,
+      "flops": 16384
+    },
+    "feature_units": {
+      "numel": "count",
+      "logical_bytes": "bytes",
+      "flops": "count"
+    },
+    "context": {
+      "run_id": "demo-256",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 256
+      },
+      "synthetic": true
+    },
+    "label_us": 144.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-256",
+    "object_id": "A",
+    "granularity": "stage",
+    "signature": "A",
+    "category": "Stage",
+    "features": {
+      "L": 256
+    },
+    "feature_units": {
+      "L": "count"
+    },
+    "context": {
+      "run_id": "demo-256",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 256
+      },
+      "synthetic": true
+    },
+    "label_us": 192.0,
+    "missing_features": []
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "demo-256",
+    "object_id": "B",
+    "granularity": "stage",
+    "signature": "B",
+    "category": "Stage",
+    "features": {
+      "L": 256
+    },
+    "feature_units": {
+      "L": "count"
+    },
+    "context": {
+      "run_id": "demo-256",
+      "model_id": "toy",
+      "graph_id": "toy",
+      "device_id": "cpu_sim",
+      "execution_mode": "serial",
+      "software_version": "1",
+      "parallel_degree": 1,
+      "strategy": "serial",
+      "input_spec": {
+        "L": 256
+      },
+      "synthetic": true
+    },
+    "label_us": 224.0,
+    "missing_features": []
+  }
+]
